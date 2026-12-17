@@ -1,38 +1,54 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { motion, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import { formatPrice } from '@/lib/format';
 import type { Category } from '@/lib/types';
 
-// A small scale: pick a waste type, set the weight, see the price.
+// Pick a waste type, set the weight, see the price.
 // Prices come from the same categories the admin manages.
 export function PriceEstimator({ categories }: { categories: Category[] }) {
   const [selected, setSelected] = useState(categories[0]);
   const [weight, setWeight] = useState(12);
+  const total = selected.pricePerKg * weight;
+
+  // The number counts up or down to the new price
+  const reduceMotion = useReducedMotion();
+  const price = useSpring(total, { stiffness: 220, damping: 32 });
+  const priceText = useTransform(price, (value) => formatPrice(Math.round(value)));
+
+  useEffect(() => {
+    if (reduceMotion) price.jump(total);
+    else price.set(total);
+  }, [price, total, reduceMotion]);
+
+  // The dark part of the slider ends in the middle of the handle
+  const fill = `calc(${(weight - 1) / 99} * (100% - 24px) + 12px)`;
 
   return (
-    <div className="rounded-3xl bg-card p-5 text-foreground shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] sm:p-6">
-      <div className="flex items-center justify-between text-sm">
-        <h2 className="text-base tracking-normal">What would it cost?</h2>
-        <span className="text-muted-foreground">{formatPrice(selected.pricePerKg)} per kg</span>
+    <div className="flex flex-col rounded-[2rem] bg-signal p-6 text-forest sm:p-7 lg:w-104">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="text-xl">What would it cost?</h2>
+        <span className="text-sm">{formatPrice(selected.pricePerKg)} per kg</span>
       </div>
 
-      <fieldset className="mt-4">
+      <fieldset className="mt-5">
         <legend className="sr-only">Waste type</legend>
         <div className="flex flex-wrap gap-1.5">
           {categories.slice(0, 6).map((category) => (
             <label
               key={category._id}
-              className={`cursor-pointer rounded-full border px-3 py-1.5 text-sm transition-colors duration-300 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 ${
+              className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-sm transition-colors duration-300 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-forest/40 ${
                 selected._id === category._id
-                  ? 'border-primary bg-primary text-primary-foreground'
-                  : 'hover:border-primary'
+                  ? 'border-forest bg-forest text-signal'
+                  : 'border-forest/25 hover:border-forest'
               }`}
             >
               <input
                 type="radio"
                 name="estimate-category"
+                value={category.name}
                 checked={selected._id === category._id}
                 onChange={() => setSelected(category)}
                 className="sr-only"
@@ -43,11 +59,11 @@ export function PriceEstimator({ categories }: { categories: Category[] }) {
         </div>
       </fieldset>
 
-      <div className="mt-6 flex items-end justify-between gap-4">
-        <p className="text-5xl tracking-[-0.05em] tabular-nums">
-          {formatPrice(selected.pricePerKg * weight)}
-        </p>
-        <p className="pb-1 text-lg tabular-nums">{weight} kg</p>
+      <div className="mt-auto flex items-end justify-between gap-4 pt-10">
+        <motion.p className="text-7xl leading-none tracking-[-0.06em] tabular-nums">
+          {priceText}
+        </motion.p>
+        <p className="text-xl tabular-nums">{weight} kg</p>
       </div>
 
       <input
@@ -56,19 +72,23 @@ export function PriceEstimator({ categories }: { categories: Category[] }) {
         max={100}
         value={weight}
         onChange={(e) => setWeight(Number(e.target.value))}
-        aria-label="Weight in kilograms"
-        className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-moz-range-thumb]:size-6 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-4 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-primary [&::-webkit-slider-thumb]:size-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-4 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:shadow-md"
+        aria-label="Weight"
+        aria-valuetext={`${weight} kg, ${formatPrice(total)}`}
+        className="mt-5 h-13 w-full cursor-grab appearance-none rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-forest/40 active:cursor-grabbing [&::-moz-range-thumb]:h-13 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:rounded-2xl [&::-moz-range-thumb]:border-x-10 [&::-moz-range-thumb]:border-y-16 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-forest [&::-moz-range-thumb]:bg-signal [&::-webkit-slider-thumb]:h-13 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-2xl [&::-webkit-slider-thumb]:border-x-10 [&::-webkit-slider-thumb]:border-y-16 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-forest [&::-webkit-slider-thumb]:bg-signal"
         style={{
-          background: `linear-gradient(to right, var(--primary) ${weight}%, var(--secondary) ${weight}%)`,
+          background: `linear-gradient(to right, var(--forest) ${fill}, rgba(11, 38, 25, 0.14) ${fill})`,
         }}
       />
 
       <Link
         href={`/dashboard/request-pickup?category=${selected._id}`}
-        className="mt-6 flex items-center justify-between border-t pt-4 text-sm font-medium transition-colors hover:text-primary"
+        className="group mt-5 flex items-center justify-between rounded-full font-medium outline-none focus-visible:ring-3 focus-visible:ring-forest/40"
       >
         Request this pickup
-        <ArrowUpRight className="size-4" aria-hidden />
+        <ArrowRight
+          className="size-5 transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden
+        />
       </Link>
     </div>
   );
