@@ -1,4 +1,4 @@
-import type { Category } from './types';
+import type { Area, Category } from './types';
 
 const API_URI = process.env.NEXT_PUBLIC_API_URI;
 
@@ -12,3 +12,5 @@ const fetchPublic = async (path: string) => {
 };
 
 export const getCategories = (): Promise<Category[]> => fetchPublic('/categories');
+
+export const getAreas = (): Promise<Area[]> => fetchPublic('/areas');
