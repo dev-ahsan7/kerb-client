@@ -3,7 +3,8 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { ImagePlus, X } from 'lucide-react';
 import { Spinner } from '@/components/ui/spinner';
-import { getImageError, imageTypes } from '@/lib/validate';
+import { uploadPhoto } from '@/lib/upload-photo';
+import { imageTypes } from '@/lib/validate';
 
 type PhotoUploadProps = {
   id: string;
@@ -22,20 +23,12 @@ export function PhotoUpload({ id, value, onChange }: PhotoUploadProps) {
     e.target.value = '';
     if (!file) return;
 
-    const fileError = getImageError(file);
-    setError(fileError);
-    if (fileError) return;
-
+    setError('');
     setIsUploading(true);
-    const body = new FormData();
-    body.append('image', file);
     try {
-      const response = await fetch('/api/upload', { method: 'POST', body });
-      const result = await response.json();
-      if (response.ok) onChange(result.url);
-      else setError(result.message);
-    } catch {
-      setError('We could not upload this photo. Please try again.');
+      onChange(await uploadPhoto(file));
+    } catch (uploadError) {
+      setError((uploadError as Error).message);
     }
     setIsUploading(false);
   };

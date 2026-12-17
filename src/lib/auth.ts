@@ -3,7 +3,7 @@ import { betterAuth } from 'better-auth';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { jwt } from 'better-auth/plugins';
 import { MongoClient, ObjectId } from 'mongodb';
-import { isPhone } from '@/lib/validate';
+import { isName, isPhone } from '@/lib/validate';
 
 const client = new MongoClient(process.env.MONGODB_URI as string);
 const db = client.db('kerb');
@@ -29,15 +29,22 @@ export const auth = betterAuth({
     },
   },
   hooks: {
-    // The register form checks these too, but the server must not trust the form
+    // The forms check these too, but the server must not trust the forms
     before: createAuthMiddleware(async (ctx) => {
-      if (ctx.path !== '/sign-up/email') return;
+      const isSignUp = ctx.path === '/sign-up/email';
+      if (!isSignUp && ctx.path !== '/update-user') return;
 
-      if (typeof ctx.body?.name !== 'string' || !ctx.body.name.trim()) {
+      // The profile page can send only the part that changed
+      const { name, phone, image } = ctx.body ?? {};
+      if ((isSignUp || name !== undefined) && !isName(name)) {
         throw new APIError('BAD_REQUEST', { message: 'Please enter your full name.' });
       }
-      if (!isPhone(ctx.body.phone)) {
+      if ((isSignUp || phone !== undefined) && !isPhone(phone)) {
         throw new APIError('BAD_REQUEST', { message: 'Please enter a valid phone number.' });
+      }
+      // Only photos from our own upload
+      if (image && !String(image).startsWith('https://i.ibb.co/')) {
+        throw new APIError('BAD_REQUEST', { message: 'Please upload your photo again.' });
       }
     }),
   },
