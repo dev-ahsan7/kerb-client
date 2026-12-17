@@ -28,3 +28,48 @@ export type Area = {
   isActive: boolean;
   createdAt: string;
 };
+
+export type RequestItem = {
+  _id: string;
+  categoryId: string;
+  name: string;
+  pricePerKg: number;
+  estimatedWeight: number;
+  actualWeight?: number;
+};
+
+export type Person = { name: string; email: string; phone?: string };
+
+export type CollectionRequest = {
+  _id: string;
+  requestNumber: string;
+  customer: Person;
+  items: RequestItem[];
+  address: string;
+  areaName: string;
+  city: string;
+  preferredDate: string;
+  timeSlot: string;
+  estimatedFee: number;
+  finalFee?: number;
+  status: string;
+  paymentStatus: string;
+  operator?: Person;
+  scheduledDate?: string;
+  scheduledSlot?: string;
+  createdAt: string;
+};
+
+export type StatusCount = { status: string; count: number };
+
+export type CustomerStats = {
+  total: number;
+  pending: number;
+  scheduled: number;
+  completed: number;
+  wasteCollected: number;
+  amountPaid: number;
+  byStatus: StatusCount[];
+  upcoming: CollectionRequest[];
+  recent: CollectionRequest[];
+};

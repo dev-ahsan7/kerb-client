@@ -1,6 +1,6 @@
 import { headers } from 'next/headers';
 import { auth } from './auth';
-import type { Area, Category, User } from './types';
+import type { Area, Category, CustomerStats, User } from './types';
 
 const API_URI = process.env.NEXT_PUBLIC_API_URI;
 
@@ -31,3 +31,5 @@ const fetchWithToken = async (path: string) => {
 };
 
 export const getMe = (): Promise<User> => fetchWithToken('/users/me');
+
+export const getCustomerStats = (): Promise<CustomerStats> => fetchWithToken('/requests/stats');
