@@ -35,7 +35,14 @@ export type RequestItem = {
   name: string;
   pricePerKg: number;
   estimatedWeight: number;
+  description?: string;
+  image?: string;
   actualWeight?: number;
+  recyclableWeight?: number;
+  nonRecyclableWeight?: number;
+  recyclingCenterName?: string;
+  processingNotes?: string;
+  processingStatus: string;
 };
 
 export type Person = { name: string; email: string; phone?: string };
@@ -50,6 +57,7 @@ export type CollectionRequest = {
   city: string;
   preferredDate: string;
   timeSlot: string;
+  instructions?: string;
   estimatedFee: number;
   finalFee?: number;
   status: string;
@@ -57,10 +65,25 @@ export type CollectionRequest = {
   operator?: Person;
   scheduledDate?: string;
   scheduledSlot?: string;
+  collectionDate?: string;
+  proofImage?: string;
+  collectionNotes?: string;
+  rejectionReason?: string;
+  cancelledBy?: string;
+  history: { status: string; at: string }[];
   createdAt: string;
 };
 
 export type StatusCount = { status: string; count: number };
+
+// One page of a request list
+export type RequestPage = {
+  requests: CollectionRequest[];
+  byStatus: StatusCount[];
+  total: number;
+  page: number;
+  totalPages: number;
+};
 
 export type CustomerStats = {
   total: number;

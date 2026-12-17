@@ -16,6 +16,30 @@ export const formatShortDate = (date: string) =>
     timeZone: 'Asia/Dhaka',
   });
 
+// 14 Dec 2026, 1:43 PM
+export const formatDateTime = (date: string) => {
+  const day = new Date(date).toLocaleDateString('en-GB', {
+    dateStyle: 'medium',
+    timeZone: 'Asia/Dhaka',
+  });
+  const time = new Date(date).toLocaleTimeString('en-US', {
+    timeStyle: 'short',
+    timeZone: 'Asia/Dhaka',
+  });
+  return `${day}, ${time}`;
+};
+
+// 8:00 AM to 11:00 AM, always together on one line
+export const formatSlot = (slot: string) => slot.replace('-', 'to').replaceAll(' ', '\u00a0');
+
+// December 2026
+export const formatMonth = (date: string) =>
+  new Date(date).toLocaleDateString('en-GB', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Dhaka',
+  });
+
 // Sunday 20 December
 export const formatDay = (date: string) =>
   new Date(date).toLocaleDateString('en-GB', {

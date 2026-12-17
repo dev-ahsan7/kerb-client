@@ -87,7 +87,7 @@ export function DashboardNav({ role }: { role: keyof typeof links }) {
 
       <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-xl">
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 lg:invisible">
+          <div className="flex items-center gap-3 lg:hidden">
             <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
               <SheetTrigger
                 render={<Button variant="outline" size="icon" aria-label="Open dashboard menu" />}
@@ -105,9 +105,11 @@ export function DashboardNav({ role }: { role: keyof typeof links }) {
             <Logo />
           </div>
           {session ? (
-            <UserMenu user={session.user} />
+            <div className="ml-auto">
+              <UserMenu user={session.user} />
+            </div>
           ) : (
-            <div className="h-10 w-24 animate-pulse rounded-full bg-muted" />
+            <div className="ml-auto h-10 w-24 animate-pulse rounded-full bg-muted" />
           )}
         </div>
       </header>

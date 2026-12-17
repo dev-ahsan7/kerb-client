@@ -1,6 +1,14 @@
 import { headers } from 'next/headers';
+import { notFound } from 'next/navigation';
 import { auth } from './auth';
-import type { Area, Category, CustomerStats, User } from './types';
+import type {
+  Area,
+  Category,
+  CollectionRequest,
+  CustomerStats,
+  RequestPage,
+  User,
+} from './types';
 
 const API_URI = process.env.NEXT_PUBLIC_API_URI;
 
@@ -24,6 +32,9 @@ const fetchWithToken = async (path: string) => {
     cache: 'no-store',
     headers: { Authorization: `Bearer ${token}` },
   });
+  if (response.status === 404) {
+    notFound();
+  }
   if (!response.ok) {
     throw new Error('Could not load your data.');
   }
@@ -33,3 +44,9 @@ const fetchWithToken = async (path: string) => {
 export const getMe = (): Promise<User> => fetchWithToken('/users/me');
 
 export const getCustomerStats = (): Promise<CustomerStats> => fetchWithToken('/requests/stats');
+
+export const getMyRequests = (query: string): Promise<RequestPage> =>
+  fetchWithToken(`/requests?${query}`);
+
+export const getMyRequest = (id: string): Promise<CollectionRequest> =>
+  fetchWithToken(`/requests/${id}`);

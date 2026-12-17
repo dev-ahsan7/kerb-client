@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { KerbBags } from '@/components/pickup/kerb-bags';
 import { Button } from '@/components/ui/button';
-import { formatDay, formatPrice } from '@/lib/format';
+import { formatDay, formatPrice, formatSlot } from '@/lib/format';
 import type { Category, CollectionRequest, PickupItem } from '@/lib/types';
 
 type RequestSentProps = {
@@ -14,7 +14,10 @@ type RequestSentProps = {
 export function RequestSent({ request, categories, items, onRestart }: RequestSentProps) {
   const rows = [
     { label: 'Request number', value: request.requestNumber },
-    { label: 'Pickup', value: `${formatDay(request.preferredDate)}, ${request.timeSlot}` },
+    {
+      label: 'Pickup',
+      value: `${formatDay(request.preferredDate)}, ${formatSlot(request.timeSlot)}`,
+    },
     { label: 'Estimated fee', value: formatPrice(request.estimatedFee) },
   ];
 
@@ -42,10 +45,10 @@ export function RequestSent({ request, categories, items, onRestart }: RequestSe
         <Button
           size="lg"
           variant="signal"
-          render={<Link href="/dashboard" />}
+          render={<Link href={`/dashboard/requests/${request._id}`} />}
           nativeButton={false}
         >
-          Go to my dashboard
+          View request
         </Button>
         <Button size="lg" className="bg-white/15 hover:bg-white/25" onClick={onRestart}>
           Request another pickup

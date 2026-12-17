@@ -1,23 +1,13 @@
 import { formatStatus } from '@/lib/format';
+import { requestStatuses } from '@/lib/requests';
 import type { StatusCount } from '@/lib/types';
-
-// The order a request goes through
-const statuses = [
-  'REQUESTED',
-  'APPROVED',
-  'SCHEDULED',
-  'COLLECTED',
-  'AWAITING_PAYMENT',
-  'PAID',
-  'COMPLETED',
-  'REJECTED',
-  'CANCELLED',
-];
 
 type StatusOverviewProps = { byStatus: StatusCount[]; total: number };
 
 export function StatusOverview({ byStatus, total }: StatusOverviewProps) {
-  const rows = statuses.flatMap((status) => byStatus.filter((item) => item.status === status));
+  const rows = requestStatuses.flatMap((status) =>
+    byStatus.filter((item) => item.status === status),
+  );
 
   return (
     <section className="rounded-[2rem] bg-card p-5 sm:p-8">
