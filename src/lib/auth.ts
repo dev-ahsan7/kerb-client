@@ -1,7 +1,8 @@
 import { mongodbAdapter } from '@better-auth/mongo-adapter';
 import { betterAuth } from 'better-auth';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
-import { MongoClient } from 'mongodb';
+import { jwt } from 'better-auth/plugins';
+import { MongoClient, ObjectId } from 'mongodb';
 import { isPhone } from '@/lib/validate';
 
 const client = new MongoClient(process.env.MONGODB_URI as string);
@@ -40,5 +41,26 @@ export const auth = betterAuth({
       }
     }),
   },
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (session) => {
+          // Deactivated users can't log in
+          const user = await db
+            .collection('user')
+            .findOne({ _id: new ObjectId(session.userId) });
+
+          if (user?.isActive === false) {
+            throw new APIError('FORBIDDEN', {
+              message: 'Your account has been deactivated. Please contact the admin.',
+            });
+          }
+        },
+      },
+    },
+  },
+  // The Express server checks this token. It only holds the user id,
+  // so the role always comes fresh from the database.
+  plugins: [jwt({ jwt: { definePayload: ({ user }) => ({ id: user.id }) } })],
   advanced: { cookiePrefix: 'kerb' },
 });

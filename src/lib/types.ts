@@ -1,3 +1,14 @@
+export type User = {
+  _id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  image?: string;
+  role: string;
+  isActive: boolean;
+  createdAt: string;
+};
+
 export type Category = {
   _id: string;
   name: string;
