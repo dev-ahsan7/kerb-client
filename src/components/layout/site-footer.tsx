@@ -33,7 +33,7 @@ const socials = [
 
 export function SiteFooter() {
   return (
-    <footer className="px-3 pb-3">
+    <footer className="p-3">
       <div className="rounded-[2rem] bg-forest text-white">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
           <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
