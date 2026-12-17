@@ -7,7 +7,7 @@ const signal = '#d8f24b';
 const night = '#071a11';
 
 // Stop 1: a home and the request form on a phone
-function Home() {
+export function Home() {
   return (
     <g>
       <path d="M24 122 72 80l48 42v98H24z" fill={leaf} />
