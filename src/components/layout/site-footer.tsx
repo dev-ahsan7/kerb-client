@@ -1,5 +1,7 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
+import { FooterCategories } from '@/components/layout/footer-categories';
 import { Logo } from '@/components/layout/logo';
 
 const quickLinks = [
@@ -9,8 +11,6 @@ const quickLinks = [
   { label: 'Categories', href: '/waste-categories' },
   { label: 'Request Pickup', href: '/dashboard/request-pickup' },
 ];
-
-const categories = ['Plastic', 'Paper & Cardboard', 'Glass', 'Metal', 'E-waste', 'Organic'];
 
 // Brand icons are not in lucide, so these are the official shapes
 const socials = [
@@ -77,15 +77,11 @@ export function SiteFooter() {
 
             <div>
               <h2 className="text-base tracking-normal text-white">We collect</h2>
-              <ul className="mt-5 space-y-3 text-white/70">
-                {categories.map((category) => (
-                  <li key={category}>
-                    <Link href="/waste-categories" className="transition-colors hover:text-signal">
-                      {category}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-5 min-h-54 text-white/70">
+                <Suspense fallback={<p>Loading...</p>}>
+                  <FooterCategories />
+                </Suspense>
+              </div>
             </div>
 
             <div>
