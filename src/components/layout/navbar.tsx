@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
 import { Logo } from '@/components/layout/logo';
+import { UserMenu } from '@/components/layout/user-menu';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -12,6 +13,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { authClient } from '@/lib/auth-client';
+import { getRole, roleHome } from '@/lib/roles';
 
 const links = [
   { label: 'Home', href: '/' },
@@ -24,6 +27,8 @@ export function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
 
   // The bar gets a background once the page scrolls
   useEffect(() => {
@@ -32,6 +37,11 @@ export function Navbar() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // The Dashboard link depends on the role
+  const navLinks = user
+    ? [...links, { label: 'Dashboard', href: roleHome[getRole(user.role)] }]
+    : links;
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -50,7 +60,7 @@ export function Navbar() {
         </div>
 
         <ul className="hidden items-center gap-1 text-sm lg:flex">
-          {links.map((link) => (
+          {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
@@ -68,14 +78,18 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center justify-end gap-2">
-          <div className="hidden items-center gap-2 sm:flex">
-            <Button variant="ghost" render={<Link href="/login" />} nativeButton={false}>
-              Login
-            </Button>
-            <Button render={<Link href="/register" />} nativeButton={false}>
-              Register
-            </Button>
-          </div>
+          {isPending && <div className="h-10 w-24 animate-pulse rounded-full bg-muted" />}
+          {user && <UserMenu user={user} />}
+          {!isPending && !user && (
+            <div className="hidden items-center gap-2 sm:flex">
+              <Button variant="ghost" render={<Link href="/login" />} nativeButton={false}>
+                Login
+              </Button>
+              <Button render={<Link href="/register" />} nativeButton={false}>
+                Register
+              </Button>
+            </div>
+          )}
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
@@ -96,7 +110,7 @@ export function Navbar() {
                 <Logo />
               </SheetHeader>
               <ul className="flex flex-col px-4">
-                {links.map((link) => (
+                {navLinks.map((link) => (
                   <li key={link.href} className="border-b">
                     <Link
                       href={link.href}
@@ -110,23 +124,25 @@ export function Navbar() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 grid grid-cols-2 gap-2 px-4">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  render={<Link href="/login" onClick={closeMenu} />}
-                  nativeButton={false}
-                >
-                  Login
-                </Button>
-                <Button
-                  size="lg"
-                  render={<Link href="/register" onClick={closeMenu} />}
-                  nativeButton={false}
-                >
-                  Register
-                </Button>
-              </div>
+              {!isPending && !user && (
+                <div className="mt-4 grid grid-cols-2 gap-2 px-4">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    render={<Link href="/login" onClick={closeMenu} />}
+                    nativeButton={false}
+                  >
+                    Login
+                  </Button>
+                  <Button
+                    size="lg"
+                    render={<Link href="/register" onClick={closeMenu} />}
+                    nativeButton={false}
+                  >
+                    Register
+                  </Button>
+                </div>
+              )}
             </SheetContent>
           </Sheet>
         </div>

@@ -8,7 +8,7 @@ This is the frontend, built with Next.js. The API is in [kerb-server](https://gi
 
 1. Start [kerb-server](https://github.com/dev-ahsan7/kerb-server) first.
 2. Run `npm install`.
-3. Copy `.env.example` to `.env`.
+3. Copy `.env.example` to `.env` and fill in the keys.
 4. Run `npm run dev`.
 
 The site opens at http://localhost:3110.
