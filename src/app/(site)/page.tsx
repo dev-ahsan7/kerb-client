@@ -1,3 +1,4 @@
+import { AwarenessSection } from '@/components/home/awareness-section';
 import { CategoriesSection } from '@/components/home/categories-section';
 import { HeroSection } from '@/components/home/hero-section';
 import { HowItWorksSection } from '@/components/home/how-it-works-section';
@@ -10,6 +11,7 @@ export default function HomePage() {
       <CategoriesSection />
       <WhyChooseSection />
       <HowItWorksSection />
+      <AwarenessSection />
     </>
   );
 }
