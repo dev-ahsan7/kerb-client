@@ -30,7 +30,7 @@ export function Home() {
 }
 
 // Stop 2: the Kerb office with an approved sign
-function Office() {
+export function Office() {
   return (
     <g>
       <rect x="290" y="88" width="104" height="132" rx="8" fill={leaf} />
@@ -65,7 +65,7 @@ export function Operator() {
 }
 
 // Stop 3: the operator weighs the bags
-function Collection() {
+export function Collection() {
   return (
     <g>
       <path d="M506 220v-88a6 6 0 0 1 6-6h76a6 6 0 0 1 6 6v88z" fill={leaf} />
