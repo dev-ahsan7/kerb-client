@@ -47,15 +47,10 @@ function Office() {
   );
 }
 
-// Stop 3: the operator weighs the bags
-function Collection() {
+// The operator with a bag on the scale
+export function Operator() {
   return (
     <g>
-      <path d="M506 220v-88a6 6 0 0 1 6-6h76a6 6 0 0 1 6 6v88z" fill={leaf} />
-      <rect x="498" y="118" width="104" height="12" rx="6" fill={pale} />
-      <rect x="518" y="156" width="30" height="64" rx="4" fill={night} />
-      <rect x="560" y="156" width="22" height="22" rx="4" fill={signal} />
-
       <circle cx="628" cy="136" r="12" fill="#c98f62" />
       <path d="M615 133a13 13 0 0 1 26 0h5v4h-31z" fill={signal} />
       <path d="M614 152h28a5 5 0 0 1 5 5v33h-38v-33a5 5 0 0 1 5-5z" fill={signal} />
@@ -65,6 +60,20 @@ function Collection() {
 
       <path d="M660 208c-7-22 4-32 14-34l-4-8h16l-4 8c10 2 21 12 14 34z" fill="#fff" />
       <rect x="654" y="208" width="48" height="12" rx="4" fill={pale} />
+    </g>
+  );
+}
+
+// Stop 3: the operator weighs the bags
+function Collection() {
+  return (
+    <g>
+      <path d="M506 220v-88a6 6 0 0 1 6-6h76a6 6 0 0 1 6 6v88z" fill={leaf} />
+      <rect x="498" y="118" width="104" height="12" rx="6" fill={pale} />
+      <rect x="518" y="156" width="30" height="64" rx="4" fill={night} />
+      <rect x="560" y="156" width="22" height="22" rx="4" fill={signal} />
+
+      <Operator />
     </g>
   );
 }
