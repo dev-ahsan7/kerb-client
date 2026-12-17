@@ -6,7 +6,7 @@ export const formatPrice = (amount: number) =>
   })}`;
 
 export const formatWeight = (kg: number) =>
-  `${kg.toLocaleString('en-US', { maximumFractionDigits: 1 })} kg`;
+  `${kg.toLocaleString('en-US', { maximumFractionDigits: 2 })} kg`;
 
 // 20 Dec
 export const formatShortDate = (date: string) =>

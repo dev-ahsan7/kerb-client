@@ -73,3 +73,20 @@ export type CustomerStats = {
   upcoming: CollectionRequest[];
   recent: CollectionRequest[];
 };
+
+// What the customer fills in on the pickup form
+export type PickupItem = {
+  categoryId: string;
+  weight: string;
+  description: string;
+  image: string;
+};
+
+export type PickupDetails = {
+  phone: string;
+  address: string;
+  areaId: string;
+  preferredDate: string;
+  timeSlot: string;
+  instructions: string;
+};
