@@ -27,7 +27,7 @@ export function PriceEstimator({ categories }: { categories: Category[] }) {
   const fill = `calc(${(weight - 1) / 99} * (100% - 24px) + 12px)`;
 
   return (
-    <div className="flex flex-col rounded-[2rem] bg-signal p-6 text-forest sm:p-7 lg:w-104">
+    <div className="flex flex-col rounded-[2rem] bg-signal p-6 text-forest sm:p-7 lg:w-100">
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="text-xl">What would it cost?</h2>
         <span className="text-sm">{formatPrice(selected.pricePerKg)} per kg</span>
@@ -59,7 +59,13 @@ export function PriceEstimator({ categories }: { categories: Category[] }) {
         </div>
       </fieldset>
 
-      <div className="mt-auto flex items-end justify-between gap-4 pt-10">
+      {selected.examples.length > 0 && (
+        <p className="mt-4 min-h-10 text-sm text-forest/75 first-letter:uppercase sm:min-h-0">
+          {selected.examples.slice(0, 3).join(', ').toLowerCase()}
+        </p>
+      )}
+
+      <div className="mt-auto flex items-end justify-between gap-4 pt-8">
         <motion.p className="text-7xl leading-none tracking-[-0.06em] tabular-nums">
           {priceText}
         </motion.p>
@@ -74,7 +80,7 @@ export function PriceEstimator({ categories }: { categories: Category[] }) {
         onChange={(e) => setWeight(Number(e.target.value))}
         aria-label="Weight"
         aria-valuetext={`${weight} kg, ${formatPrice(total)}`}
-        className="mt-5 h-13 w-full cursor-grab appearance-none rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-forest/40 active:cursor-grabbing [&::-moz-range-thumb]:h-13 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:rounded-2xl [&::-moz-range-thumb]:border-x-10 [&::-moz-range-thumb]:border-y-16 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-forest [&::-moz-range-thumb]:bg-signal [&::-webkit-slider-thumb]:h-13 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-2xl [&::-webkit-slider-thumb]:border-x-10 [&::-webkit-slider-thumb]:border-y-16 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-forest [&::-webkit-slider-thumb]:bg-signal"
+        className="mt-5 h-12 w-full shrink-0 cursor-grab appearance-none rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-forest/40 active:cursor-grabbing [&::-moz-range-thumb]:h-12 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:rounded-2xl [&::-moz-range-thumb]:border-x-10 [&::-moz-range-thumb]:border-y-14 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-forest [&::-moz-range-thumb]:bg-signal [&::-webkit-slider-thumb]:h-12 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-2xl [&::-webkit-slider-thumb]:border-x-10 [&::-webkit-slider-thumb]:border-y-14 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-forest [&::-webkit-slider-thumb]:bg-signal"
         style={{
           background: `linear-gradient(to right, var(--forest) ${fill}, rgba(11, 38, 25, 0.14) ${fill})`,
         }}
@@ -82,7 +88,7 @@ export function PriceEstimator({ categories }: { categories: Category[] }) {
 
       <Link
         href={`/dashboard/request-pickup?category=${selected._id}`}
-        className="group mt-5 flex items-center justify-between rounded-full font-medium outline-none focus-visible:ring-3 focus-visible:ring-forest/40"
+        className="group mt-3 flex h-12 shrink-0 items-center justify-between rounded-2xl border border-forest/25 px-5 text-[0.95rem] font-medium transition-colors duration-300 outline-none hover:border-forest hover:bg-forest hover:text-signal focus-visible:ring-3 focus-visible:ring-forest/40"
       >
         Request this pickup
         <ArrowRight

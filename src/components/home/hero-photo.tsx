@@ -1,12 +1,11 @@
 'use client';
 import { useRef } from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
 
 // The photo moves a little slower than the page while scrolling
 export function HeroPhoto() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
 
@@ -15,9 +14,12 @@ export function HeroPhoto() {
       ref={ref}
       className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-muted sm:aspect-[16/9] lg:aspect-auto lg:flex-1"
     >
-      <motion.div style={{ y: reduceMotion ? 0 : y }} className="absolute -inset-y-[6%] inset-x-0">
+      <motion.div
+        style={{ y }}
+        className="absolute inset-x-0 -inset-y-[6%] motion-reduce:transform-none!"
+      >
         <Image
-          src="/images/hero-crew.jpg"
+          src="/images/crew.jpg"
           alt="Two collectors in yellow vests working beside their truck"
           fill
           preload
