@@ -95,6 +95,32 @@ export type CustomerStats = {
   byStatus: StatusCount[];
   upcoming: CollectionRequest[];
   recent: CollectionRequest[];
+  // Waiting for a payment
+  due: CollectionRequest[];
+};
+
+export type Payment = {
+  _id: string;
+  requestId: string;
+  requestNumber: string;
+  items: RequestItem[];
+  amount: number;
+  status: string;
+  transactionId?: string;
+  method?: string;
+  failReason?: string;
+  paidAt?: string;
+  createdAt: string;
+};
+
+export type PaymentPage = {
+  payments: Payment[];
+  byStatus: StatusCount[];
+  amountPaid: number;
+  due: CollectionRequest[];
+  total: number;
+  page: number;
+  totalPages: number;
 };
 
 // What the customer fills in on the pickup form

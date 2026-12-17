@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { ListFilters } from '@/components/dashboard/list-filters';
 import { PageHeader } from '@/components/dashboard/page-header';
 import { Pagination } from '@/components/dashboard/pagination';
-import { RequestFilters } from '@/components/requests/request-filters';
 import { RequestList } from '@/components/requests/request-list';
 import { Button } from '@/components/ui/button';
 import { getMyRequests } from '@/lib/api';
 import { getQuery } from '@/lib/get-query';
+import { requestStatuses } from '@/lib/requests';
 
 export const metadata: Metadata = { title: 'My requests' };
 
@@ -51,7 +52,12 @@ export default async function MyRequestsPage({ searchParams }: PageProps<'/dashb
         </Button>
       </PageHeader>
 
-      <RequestFilters byStatus={byStatus}>
+      <ListFilters
+        statuses={requestStatuses}
+        byStatus={byStatus}
+        searchLabel="Request number or waste type"
+        sortBy="pickup"
+      >
         {requests.length === 0 ? (
           <div className="rounded-[2rem] bg-card px-6 py-16 text-center">
             <h2 className="text-2xl">Nothing matches</h2>
@@ -71,7 +77,7 @@ export default async function MyRequestsPage({ searchParams }: PageProps<'/dashb
             <Pagination page={page} totalPages={totalPages} />
           </>
         )}
-      </RequestFilters>
+      </ListFilters>
     </>
   );
 }

@@ -99,6 +99,22 @@
   opacity: 1;
 }
 
+/* A paper slip with a torn edge at the bottom */
+.receipt {
+  mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% /
+    16px 100%;
+}
+
+/* The slip comes out of the printer */
+.receipt-print {
+  animation: receipt-print 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes receipt-print {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

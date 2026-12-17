@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Phone } from 'lucide-react';
+import { PayButton } from '@/components/payments/pay-button';
 import { CancelRequest } from '@/components/requests/cancel-request';
 import { Button } from '@/components/ui/button';
 import { formatDay, formatPrice, formatSlot, formatWeight } from '@/lib/format';
@@ -37,7 +38,10 @@ const getMessage = (request: CollectionRequest) => {
     case 'AWAITING_PAYMENT':
       return {
         title: `Your final fee is ${formatPrice(request.finalFee ?? 0)}`,
-        text: 'We weighed everything, so this is the amount to pay.',
+        text:
+          request.paymentStatus === 'FAILED'
+            ? 'Your last payment did not go through. You can try again with any card.'
+            : 'We weighed everything, so this is the amount to pay.',
       };
     case 'PAID':
       return {
@@ -105,6 +109,9 @@ export function RequestStatus({ request }: { request: CollectionRequest }) {
             </p>
           )}
           {canCancel && <CancelRequest id={request._id} requestNumber={request.requestNumber} />}
+          {request.status === 'AWAITING_PAYMENT' && (
+            <PayButton requestId={request._id} paymentStatus={request.paymentStatus} />
+          )}
           {isOver && (
             <Button
               variant="outline"

@@ -6,9 +6,11 @@ const styles: Record<string, string> = {
   SCHEDULED: 'bg-sky-100 text-sky-900',
   COLLECTED: 'bg-secondary text-foreground',
   AWAITING_PAYMENT: 'bg-amber-100 text-amber-900',
+  PENDING: 'bg-amber-100 text-amber-900',
   PAID: 'bg-emerald-100 text-emerald-900',
   COMPLETED: 'bg-primary text-primary-foreground',
   REJECTED: 'bg-red-100 text-red-800',
+  FAILED: 'bg-red-100 text-red-800',
   CANCELLED: 'bg-muted text-muted-foreground',
 };
 

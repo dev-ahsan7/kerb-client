@@ -6,6 +6,8 @@ import type {
   Category,
   CollectionRequest,
   CustomerStats,
+  Payment,
+  PaymentPage,
   RequestPage,
   User,
 } from './types';
@@ -26,11 +28,13 @@ export const getCategories = (): Promise<Category[]> => fetchPublic('/categories
 export const getAreas = (): Promise<Area[]> => fetchPublic('/areas');
 
 // Private data, sent with the user's token
-const fetchWithToken = async (path: string) => {
+const fetchWithToken = async (path: string, body?: object) => {
   const { token } = await auth.api.getToken({ headers: await headers() });
   const response = await fetch(`${API_URI}${path}`, {
+    method: body ? 'POST' : 'GET',
     cache: 'no-store',
-    headers: { Authorization: `Bearer ${token}` },
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
   });
   if (response.status === 404) {
     notFound();
@@ -50,3 +54,12 @@ export const getMyRequests = (query: string): Promise<RequestPage> =>
 
 export const getMyRequest = (id: string): Promise<CollectionRequest> =>
   fetchWithToken(`/requests/${id}`);
+
+export const getMyPayments = (query: string): Promise<PaymentPage> =>
+  fetchWithToken(`/payments?${query}`);
+
+// The server asks Stripe what happened, so the address in the browser proves nothing
+export const getPaymentResult = (body: {
+  sessionId?: string;
+  requestId?: string;
+}): Promise<Payment> => fetchWithToken('/payments/result', body);

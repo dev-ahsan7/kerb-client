@@ -6,13 +6,25 @@ import { Input } from '@/components/ui/input';
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
 import { Spinner } from '@/components/ui/spinner';
 import { formatStatus } from '@/lib/format';
-import { requestStatuses } from '@/lib/requests';
 import type { StatusCount } from '@/lib/types';
 
-type RequestFiltersProps = { byStatus: StatusCount[]; children: React.ReactNode };
+type ListFiltersProps = {
+  statuses: string[];
+  byStatus: StatusCount[];
+  searchLabel: string;
+  // What the list is sorted by, for example "pickup"
+  sortBy: string;
+  children: React.ReactNode;
+};
 
 // The filters live in the URL, then the page loads the new list (children)
-export function RequestFilters({ byStatus, children }: RequestFiltersProps) {
+export function ListFilters({
+  statuses,
+  byStatus,
+  searchLabel,
+  sortBy,
+  children,
+}: ListFiltersProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -68,7 +80,7 @@ export function RequestFilters({ byStatus, children }: RequestFiltersProps) {
   const getCount = (value: string) => byStatus.find((item) => item.status === value)?.count ?? 0;
   const pills = [
     { value: '', label: 'All', count: byStatus.reduce((sum, item) => sum + item.count, 0) },
-    ...requestStatuses
+    ...statuses
       .filter((value) => getCount(value) > 0 || value === filters.status)
       .map((value) => ({ value, label: formatStatus(value), count: getCount(value) })),
   ];
@@ -92,19 +104,19 @@ export function RequestFilters({ byStatus, children }: RequestFiltersProps) {
             onChange={handleSearch}
             onBlur={handleBlur}
             maxLength={50}
-            placeholder="Request number or waste type"
-            aria-label="Search your requests"
+            placeholder={searchLabel}
+            aria-label={`Search: ${searchLabel}`}
             className="pl-11"
           />
         </div>
         <NativeSelect
-          aria-label="Sort by pickup date"
+          aria-label="Sort by date"
           value={filters.sort}
           onChange={(e) => updateList({ sort: e.target.value })}
           className="w-full sm:w-52"
         >
-          <NativeSelectOption value="">Newest pickup first</NativeSelectOption>
-          <NativeSelectOption value="oldest">Oldest pickup first</NativeSelectOption>
+          <NativeSelectOption value="">Newest {sortBy} first</NativeSelectOption>
+          <NativeSelectOption value="oldest">Oldest {sortBy} first</NativeSelectOption>
         </NativeSelect>
       </div>
 

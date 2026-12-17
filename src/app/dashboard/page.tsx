@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/dashboard/page-header';
 import { RecentRequests } from '@/components/dashboard/recent-requests';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { StatusOverview } from '@/components/dashboard/status-overview';
+import { PaymentDue } from '@/components/payments/payment-due';
 import { FadeIn } from '@/components/shared/fade-in';
 import { Button } from '@/components/ui/button';
 import { getCustomerStats, getMe } from '@/lib/api';
@@ -36,6 +37,9 @@ export default async function CustomerDashboardPage() {
       </PageHeader>
 
       <div className="space-y-4">
+        {stats.due.map((request) => (
+          <PaymentDue key={request._id} request={request} />
+        ))}
         <FadeIn className="grid gap-4 xl:grid-cols-[1fr_20rem]">
           <NextPickup pickups={stats.upcoming} />
           <div className="grid gap-4 min-[26rem]:grid-cols-2 xl:grid-cols-1">
@@ -43,7 +47,7 @@ export default async function CustomerDashboardPage() {
               label="Total waste collected"
               value={formatWeight(stats.wasteCollected)}
               icon={Scale}
-              className="bg-signal text-forest"
+              className={stats.due.length > 0 ? undefined : 'bg-signal text-forest'}
             />
             <StatCard
               label="Total amount paid"
