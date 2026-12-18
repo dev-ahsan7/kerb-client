@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   LayoutDashboard,
   ListChecks,
+  MapPin,
   Menu,
   PackagePlus,
   Recycle,
@@ -39,6 +40,7 @@ const links = {
     { label: 'Requests', href: '/admin/requests', icon: ListChecks },
     { label: 'Categories', href: '/admin/categories', icon: Recycle },
     { label: 'Operators', href: '/admin/operators', icon: Truck },
+    { label: 'Service areas', href: '/admin/areas', icon: MapPin },
     { label: 'Profile', href: '/admin/profile', icon: UserRound },
   ],
 };

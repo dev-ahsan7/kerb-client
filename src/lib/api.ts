@@ -6,6 +6,8 @@ import type {
   AdminRequest,
   AdminStats,
   Area,
+  AreaDetails,
+  AreaPage,
   Category,
   CategoryPage,
   CollectionRequest,
@@ -81,6 +83,14 @@ export const getAdminCategories = (query: string): Promise<CategoryPage> =>
 
 export const getAdminCategory = (id: string): Promise<AdminCategory> =>
   fetchWithToken(`/admin/categories/${id}`);
+
+export const getAdminAreas = (query: string): Promise<AreaPage> =>
+  fetchWithToken(`/admin/areas?${query}`);
+
+export const getAdminArea = (id: string): Promise<AreaDetails> =>
+  fetchWithToken(`/admin/areas/${id}`);
+
+export const getCities = (): Promise<string[]> => fetchWithToken('/admin/areas/cities');
 
 export const getOperators = (query: string): Promise<OperatorPage> =>
   fetchWithToken(`/admin/operators?${query}`);

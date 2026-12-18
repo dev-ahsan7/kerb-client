@@ -59,6 +59,20 @@ export type Area = {
   createdAt: string;
 };
 
+// An area in the admin list, with the number of requests
+export type AdminArea = Area & { requests: number };
+
+export type AreaPage = {
+  areas: AdminArea[];
+  byStatus: StatusCount[];
+  total: number;
+  page: number;
+  totalPages: number;
+};
+
+// One area with the requests that are not finished
+export type AreaDetails = AdminArea & { open: number };
+
 export type RequestItem = {
   _id: string;
   categoryId: string;
