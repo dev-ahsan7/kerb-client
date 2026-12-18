@@ -17,6 +17,9 @@ import { authClient } from '@/lib/auth-client';
 import { withRedirect } from '@/lib/redirect';
 import { isEmail, isPhone } from '@/lib/validate';
 
+const linkStyle =
+  'font-medium text-foreground underline underline-offset-4 hover:text-primary';
+
 const emptyForm = { name: '', email: '', phone: '', password: '' };
 
 export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
@@ -146,11 +149,24 @@ export function RegisterForm({ redirectTo }: { redirectTo?: string }) {
         </Button>
       </form>
 
+      {/* A new tab, because the form is emptied when the user leaves this page */}
+      <p className="mt-5 text-sm leading-6 text-muted-foreground">
+        With a new account you agree to our{' '}
+        <Link href="/terms" target="_blank" className={linkStyle}>
+          Terms and Conditions
+        </Link>{' '}
+        and our{' '}
+        <Link href="/privacy-policy" target="_blank" className={linkStyle}>
+          Privacy Policy
+        </Link>
+        .
+      </p>
+
       <p className="mt-8 text-muted-foreground">
         Already have an account?{' '}
         <Link
           href={withRedirect('/login', redirectTo)}
-          className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          className={linkStyle}
         >
           Login
         </Link>
