@@ -66,7 +66,11 @@ export default async function CustomerDashboardPage() {
 
         <FadeIn className="grid gap-4 xl:grid-cols-[1fr_20rem]">
           <RecentRequests requests={stats.recent} />
-          <StatusOverview byStatus={stats.byStatus} total={stats.total} />
+          <StatusOverview
+            byStatus={stats.byStatus}
+            total={stats.total}
+            emptyText="You have no requests to follow yet."
+          />
         </FadeIn>
       </div>
     </>

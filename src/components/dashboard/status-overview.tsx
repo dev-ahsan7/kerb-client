@@ -2,9 +2,9 @@ import { formatStatus } from '@/lib/format';
 import { requestStatuses } from '@/lib/requests';
 import type { StatusCount } from '@/lib/types';
 
-type StatusOverviewProps = { byStatus: StatusCount[]; total: number };
+type StatusOverviewProps = { byStatus: StatusCount[]; total: number; emptyText: string };
 
-export function StatusOverview({ byStatus, total }: StatusOverviewProps) {
+export function StatusOverview({ byStatus, total, emptyText }: StatusOverviewProps) {
   const rows = requestStatuses.flatMap((status) =>
     byStatus.filter((item) => item.status === status),
   );
@@ -13,7 +13,7 @@ export function StatusOverview({ byStatus, total }: StatusOverviewProps) {
     <section className="rounded-[2rem] bg-card p-5 sm:p-8">
       <h2 className="text-2xl">Request status</h2>
       {rows.length === 0 && (
-        <p className="mt-4 text-muted-foreground">You have no requests to follow yet.</p>
+        <p className="mt-4 text-muted-foreground">{emptyText}</p>
       )}
       <ul className="mt-6 grid gap-x-8 gap-y-4.5 empty:hidden md:grid-cols-2 xl:grid-cols-1">
         {rows.map((item) => (

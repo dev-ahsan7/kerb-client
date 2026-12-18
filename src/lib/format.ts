@@ -40,6 +40,10 @@ export const formatMonth = (date: string) =>
     timeZone: 'Asia/Dhaka',
   });
 
+// Dec
+export const formatShortMonth = (date: string) =>
+  new Date(date).toLocaleDateString('en-US', { month: 'short', timeZone: 'Asia/Dhaka' });
+
 // Sunday 20 December
 export const formatDay = (date: string) =>
   new Date(date).toLocaleDateString('en-GB', {

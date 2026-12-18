@@ -99,6 +99,36 @@ export type CustomerStats = {
   due: CollectionRequest[];
 };
 
+// One month in the admin charts, for example 2026-12
+export type MonthStats = { month: string; requests: number; revenue: number; weight: number };
+
+export type CategoryStats = { _id: string; name: string; image?: string; weight: number };
+
+export type AreaStats = {
+  _id: string;
+  name: string;
+  city: string;
+  requests: number;
+  weight: number;
+};
+
+export type AdminStats = {
+  customers: number;
+  operators: number;
+  requests: number;
+  pending: number;
+  scheduled: number;
+  completed: number;
+  wasteCollected: number;
+  wasteRecycled: number;
+  wasteNotRecycled: number;
+  revenue: number;
+  monthly: MonthStats[];
+  byStatus: StatusCount[];
+  byCategory: CategoryStats[];
+  byArea: AreaStats[];
+};
+
 export type Payment = {
   _id: string;
   requestId: string;

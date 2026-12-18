@@ -2,6 +2,7 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { auth } from './auth';
 import type {
+  AdminStats,
   Area,
   Category,
   CollectionRequest,
@@ -57,6 +58,8 @@ export const getMyRequest = (id: string): Promise<CollectionRequest> =>
 
 export const getMyPayments = (query: string): Promise<PaymentPage> =>
   fetchWithToken(`/payments?${query}`);
+
+export const getAdminStats = (): Promise<AdminStats> => fetchWithToken('/admin/stats');
 
 // The server asks Stripe what happened, so the address in the browser proves nothing
 export const getPaymentResult = (body: {

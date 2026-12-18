@@ -5,6 +5,13 @@ import { PasswordForm } from '@/components/profile/password-form';
 import { ProfileForm } from '@/components/profile/profile-form';
 import { auth } from '@/lib/auth';
 import { formatMonth, formatStatus } from '@/lib/format';
+import { getRole } from '@/lib/roles';
+
+const detailsText = {
+  customer: 'The operator uses your name and phone number to find you on pickup day.',
+  operator: 'Customers see your name and phone number before a pickup.',
+  admin: 'Keep your name and phone number up to date.',
+};
 
 // The same page for all three roles
 export async function ProfilePage() {
@@ -21,6 +28,7 @@ export async function ProfilePage() {
       <PageHeader title="Profile" />
       <ProfileForm
         user={{ name, email, phone: phone ?? '', image }}
+        detailsText={detailsText[getRole(role)]}
         since={`${formatStatus((role ?? 'customer').toUpperCase())} since ${formatMonth(createdAt.toISOString())}`}
       >
         <section className="rounded-[2rem] bg-card p-5 sm:p-8">

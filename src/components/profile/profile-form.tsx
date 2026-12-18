@@ -15,12 +15,13 @@ import { isName, isPhone } from '@/lib/validate';
 type ProfileFormProps = {
   user: { name: string; email: string; phone: string; image?: string | null };
   since: string;
+  detailsText: string;
   children: React.ReactNode;
 };
 
 const noErrors = { name: '', phone: '' };
 
-export function ProfileForm({ user, since, children }: ProfileFormProps) {
+export function ProfileForm({ user, since, detailsText, children }: ProfileFormProps) {
   const router = useRouter();
   // Only what the user changed, everything else comes from the saved profile
   const [changes, setChanges] = useState<{ name?: string; phone?: string }>({});
@@ -82,9 +83,7 @@ export function ProfileForm({ user, since, children }: ProfileFormProps) {
       <div className="space-y-4">
         <section className="rounded-[2rem] bg-card p-5 sm:p-8">
           <h2 className="text-2xl">Your details</h2>
-          <p className="mt-2 text-muted-foreground">
-            The operator uses your name and phone number to find you on pickup day.
-          </p>
+          <p className="mt-2 text-muted-foreground">{detailsText}</p>
           <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
             <FormError message={formError} />
             <div className="grid gap-5 xl:grid-cols-2">
