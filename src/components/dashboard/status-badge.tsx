@@ -12,6 +12,8 @@ const styles: Record<string, string> = {
   REJECTED: 'bg-red-100 text-red-800',
   FAILED: 'bg-red-100 text-red-800',
   CANCELLED: 'bg-muted text-muted-foreground',
+  ACTIVE: 'bg-emerald-100 text-emerald-900',
+  INACTIVE: 'bg-muted text-muted-foreground',
 };
 
 export function StatusBadge({ status }: { status: string }) {

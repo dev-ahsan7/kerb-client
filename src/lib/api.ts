@@ -2,10 +2,12 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { auth } from './auth';
 import type {
+  AdminCategory,
   AdminRequest,
   AdminStats,
   Area,
   Category,
+  CategoryPage,
   CollectionRequest,
   CustomerStats,
   OperatorChoice,
@@ -71,6 +73,12 @@ export const getAdminRequest = (id: string): Promise<AdminRequest> =>
 
 export const getOperatorChoices = (id: string): Promise<OperatorChoice[]> =>
   fetchWithToken(`/admin/requests/${id}/operators`);
+
+export const getAdminCategories = (query: string): Promise<CategoryPage> =>
+  fetchWithToken(`/admin/categories?${query}`);
+
+export const getAdminCategory = (id: string): Promise<AdminCategory> =>
+  fetchWithToken(`/admin/categories/${id}`);
 
 // The server asks Stripe what happened, so the address in the browser proves nothing
 export const getPaymentResult = (body: {

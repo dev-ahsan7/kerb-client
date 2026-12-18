@@ -20,6 +20,17 @@ export type Category = {
   createdAt: string;
 };
 
+// The admin also sees how many requests use it
+export type AdminCategory = Category & { requests: number };
+
+export type CategoryPage = {
+  categories: AdminCategory[];
+  byStatus: StatusCount[];
+  total: number;
+  page: number;
+  totalPages: number;
+};
+
 export type Area = {
   _id: string;
   name: string;
