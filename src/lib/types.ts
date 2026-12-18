@@ -73,6 +73,29 @@ export type AreaPage = {
 // One area with the requests that are not finished
 export type AreaDetails = AdminArea & { open: number };
 
+// The kilos a recycling center got
+export type CenterStats = {
+  _id: string;
+  name: string;
+  received: number;
+  recycled: number;
+  notRecycled: number;
+};
+
+export type RecyclingCenter = CenterStats & {
+  address: string;
+  isActive: boolean;
+  createdAt: string;
+};
+
+export type CenterPage = {
+  centers: RecyclingCenter[];
+  byStatus: StatusCount[];
+  total: number;
+  page: number;
+  totalPages: number;
+};
+
 export type RequestItem = {
   _id: string;
   categoryId: string;
@@ -182,6 +205,7 @@ export type AdminStats = {
   byStatus: StatusCount[];
   byCategory: CategoryStats[];
   byArea: AreaStats[];
+  byCenter: CenterStats[];
 };
 
 export type Payment = {

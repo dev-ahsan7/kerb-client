@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { AreaTable } from '@/components/admin/area-table';
 import { CategoryWeights } from '@/components/admin/category-weights';
+import { CenterPerformance } from '@/components/admin/center-performance';
 import { MonthlyActivity } from '@/components/admin/monthly-activity';
 import { RecycledWaste } from '@/components/admin/recycled-waste';
 import { RevenuePanel } from '@/components/admin/revenue-panel';
@@ -97,6 +98,10 @@ export default async function AdminDashboardPage() {
             notRecycled={stats.wasteNotRecycled}
           />
           <AreaTable areas={stats.byArea} />
+        </FadeIn>
+
+        <FadeIn>
+          <CenterPerformance centers={stats.byCenter} />
         </FadeIn>
       </div>
     </>

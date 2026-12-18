@@ -43,10 +43,12 @@ export function RecycledWaste({ collected, recycled, notRecycled }: RecycledWast
               </dt>
               <dd className="mt-1 text-xl tabular-nums">{formatWeight(notRecycled)}</dd>
             </div>
-            <div>
-              <dt className="text-sm text-muted-foreground">Still to sort</dt>
-              <dd className="mt-1 text-xl tabular-nums">{formatWeight(waiting)}</dd>
-            </div>
+            {waiting > 0 && (
+              <div>
+                <dt className="text-sm text-muted-foreground">Still to sort</dt>
+                <dd className="mt-1 text-xl tabular-nums">{formatWeight(waiting)}</dd>
+              </div>
+            )}
           </dl>
         </>
       )}

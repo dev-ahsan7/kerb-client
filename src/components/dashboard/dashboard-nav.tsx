@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   ArrowLeft,
+  Factory,
   LayoutDashboard,
   ListChecks,
   MapPin,
@@ -41,6 +42,7 @@ const links = {
     { label: 'Categories', href: '/admin/categories', icon: Recycle },
     { label: 'Operators', href: '/admin/operators', icon: Truck },
     { label: 'Service areas', href: '/admin/areas', icon: MapPin },
+    { label: 'Recycling centers', href: '/admin/recycling-centers', icon: Factory },
     { label: 'Profile', href: '/admin/profile', icon: UserRound },
   ],
 };
