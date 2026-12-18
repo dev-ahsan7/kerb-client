@@ -2,6 +2,10 @@
 
 A smart waste collection and recycling platform. Customers request a pickup, operators collect, weigh and sort the waste, and admins run the service.
 
+**Live website:** https://kerb-phi.vercel.app
+
+**Live API:** https://kerb-server.vercel.app
+
 This is the website, built with Next.js. The API is in [kerb-server](https://github.com/dev-ahsan7/kerb-server).
 
 ## What it does
@@ -59,7 +63,7 @@ You need Node.js 20.19 or newer and a MongoDB database.
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | For Google login, from the Google Cloud console |
 | `IMGBB_API_KEY` | For photo uploads, from api.imgbb.com |
 
-For Google login, add `http://localhost:3110/api/auth/callback/google` as a redirect URI in the Google Cloud console.
+For Google login, add `http://localhost:3110/api/auth/callback/google` as a redirect URI in the Google Cloud console. The live website needs `https://kerb-phi.vercel.app/api/auth/callback/google` too.
 
 ## Folders
 

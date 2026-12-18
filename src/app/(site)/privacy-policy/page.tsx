@@ -52,6 +52,7 @@ const sections: LegalSection[] = [
       'Google Gemini writes the answers of the assistant',
       'ImgBB stores the photos you upload',
       'MongoDB stores our database',
+      'Vercel runs the website and the API',
     ],
   },
   {

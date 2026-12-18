@@ -1,4 +1,5 @@
 import { mongodbAdapter } from '@better-auth/mongo-adapter';
+import { attachDatabasePool } from '@vercel/functions';
 import { betterAuth } from 'better-auth';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { jwt } from 'better-auth/plugins';
@@ -6,8 +7,15 @@ import { MongoClient, ObjectId } from 'mongodb';
 import { beforeCollection } from '@/lib/requests';
 import { isName, isPhone } from '@/lib/validate';
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
+// The client connects on the first request, not while the file loads. Vercel can
+// pause a function that is still starting, and then the connection never opens
+const client = new MongoClient(process.env.MONGODB_URI as string, {
+  serverSelectionTimeoutMS: 10000,
+});
 const db = client.db('kerb');
+
+// On Vercel this closes idle connections before the function sleeps
+attachDatabasePool(client);
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
