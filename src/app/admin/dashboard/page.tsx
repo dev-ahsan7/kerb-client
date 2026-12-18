@@ -47,6 +47,7 @@ export default async function AdminDashboardPage() {
               value={stats.pending}
               icon={Clock}
               className="bg-signal text-forest"
+              href="/admin/requests?status=REQUESTED"
             />
             <StatCard label="Scheduled pickups" value={stats.scheduled} icon={CalendarCheck} />
           </div>

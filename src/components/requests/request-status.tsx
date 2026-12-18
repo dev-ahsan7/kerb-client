@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { Phone } from 'lucide-react';
+import { ConfirmButton } from '@/components/dashboard/confirm-button';
 import { PayButton } from '@/components/payments/pay-button';
-import { CancelRequest } from '@/components/requests/cancel-request';
+import { OperatorInfo } from '@/components/requests/operator-info';
 import { Button } from '@/components/ui/button';
 import { formatDay, formatPrice, formatSlot, formatWeight } from '@/lib/format';
 import { beforeCollection, getPickupDate } from '@/lib/requests';
@@ -86,29 +86,22 @@ export function RequestStatus({ request }: { request: CollectionRequest }) {
       {(request.operator || canCancel || isOver) && (
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-foreground/10 pt-5">
           {request.operator ? (
-            <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-full bg-primary text-lg text-white">
-                {request.operator.name.charAt(0)}
-              </span>
-              <div className="text-[0.95rem] leading-tight">
-                <p>{request.operator.name}</p>
-                {request.operator.phone && (
-                  <a
-                    href={`tel:${request.operator.phone.replaceAll(' ', '')}`}
-                    className="mt-1 flex items-center gap-1.5 rounded-sm text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >
-                    <Phone className="size-3.5" aria-hidden />
-                    {request.operator.phone}
-                  </a>
-                )}
-              </div>
-            </div>
+            <OperatorInfo operator={request.operator} />
           ) : (
             <p className="text-[0.95rem] text-muted-foreground">
               {canCancel ? 'No operator yet' : 'No operator was assigned'}
             </p>
           )}
-          {canCancel && <CancelRequest id={request._id} requestNumber={request.requestNumber} />}
+          {canCancel && (
+            <ConfirmButton
+              label="Cancel pickup"
+              title="Cancel this pickup?"
+              text={`${request.requestNumber} will be closed and nobody will come. It costs nothing, but you cannot undo it.`}
+              method="PATCH"
+              path={`/requests/${request._id}/cancel`}
+              successMessage="Your pickup is cancelled."
+            />
+          )}
           {request.status === 'AWAITING_PAYMENT' && (
             <PayButton requestId={request._id} paymentStatus={request.paymentStatus} />
           )}

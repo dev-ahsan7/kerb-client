@@ -14,37 +14,47 @@ import {
 import { Spinner } from '@/components/ui/spinner';
 import { sendWithToken } from '@/lib/send-with-token';
 
-type CancelRequestProps = { id: string; requestNumber: string };
+type ConfirmButtonProps = {
+  label: string;
+  title: string;
+  text: string;
+  // What to send to the server after the click on yes
+  method: 'PATCH' | 'DELETE';
+  path: string;
+  successMessage: string;
+  // Where to go when this page no longer exists
+  nextPage?: string;
+};
 
-export function CancelRequest({ id, requestNumber }: CancelRequestProps) {
+// Asks once more before something that can't be undone
+export function ConfirmButton(props: ConfirmButtonProps) {
+  const { label, title, text, method, path, successMessage, nextPage } = props;
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [isSending, setIsSending] = useState(false);
 
-  const handleCancel = async () => {
+  const handleConfirm = async () => {
     setIsSending(true);
     try {
-      await sendWithToken('PATCH', `/requests/${id}/cancel`);
-      toast.success('Your pickup is cancelled.');
+      await sendWithToken(method, path);
+      toast.success(successMessage);
+      if (nextPage) router.push(nextPage);
     } catch (error) {
       toast.error((error as Error).message);
     }
     setIsSending(false);
     setOpen(false);
-    // Also after an error, because the status may have changed
+    // Also after an error, because someone else may have changed it
     router.refresh();
   };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="destructive" />}>Cancel pickup</DialogTrigger>
+      <DialogTrigger render={<Button variant="destructive" />}>{label}</DialogTrigger>
       <DialogContent>
         <div>
-          <DialogTitle>Cancel this pickup?</DialogTitle>
-          <DialogDescription className="mt-2">
-            {requestNumber} will be closed and nobody will come. It costs nothing, but you cannot
-            undo it.
-          </DialogDescription>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription className="mt-2">{text}</DialogDescription>
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)} disabled={isSending}>
@@ -52,11 +62,11 @@ export function CancelRequest({ id, requestNumber }: CancelRequestProps) {
           </Button>
           <Button
             className="bg-destructive hover:bg-destructive/85"
-            onClick={handleCancel}
+            onClick={handleConfirm}
             disabled={isSending}
           >
             {isSending && <Spinner />}
-            Cancel pickup
+            {label}
           </Button>
         </DialogFooter>
       </DialogContent>

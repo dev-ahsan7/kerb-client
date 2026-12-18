@@ -14,6 +14,8 @@ type ListFiltersProps = {
   searchLabel: string;
   // What the list is sorted by, for example "pickup"
   sortBy: string;
+  // Adds a second filter for the payment
+  paymentStatuses?: string[];
   children: React.ReactNode;
 };
 
@@ -23,6 +25,7 @@ export function ListFilters({
   byStatus,
   searchLabel,
   sortBy,
+  paymentStatuses,
   children,
 }: ListFiltersProps) {
   const router = useRouter();
@@ -32,6 +35,7 @@ export function ListFilters({
   // Shows the new choice at once, while the list is still loading
   const [filters, setFilters] = useOptimistic({
     status: searchParams.get('status') ?? '',
+    payment: searchParams.get('payment') ?? '',
     sort: searchParams.get('sort') ?? '',
   });
   const input = useRef<HTMLInputElement>(null);
@@ -47,7 +51,7 @@ export function ListFilters({
     }
   }, [search]);
 
-  // Do not search any more when the customer has left the page
+  // Do not search any more when the user has left the page
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const updateList = (changes: Partial<typeof filters> = {}) => {
@@ -58,6 +62,7 @@ export function ListFilters({
     lastSearch.current = text;
     if (text) params.set('search', text);
     if (newFilters.status) params.set('status', newFilters.status);
+    if (newFilters.payment) params.set('payment', newFilters.payment);
     if (newFilters.sort) params.set('sort', newFilters.sort);
 
     startTransition(() => {
@@ -66,13 +71,13 @@ export function ListFilters({
     });
   };
 
-  // Wait until the customer stops typing
+  // Wait until the user stops typing
   const handleSearch = () => {
     clearTimeout(timer.current);
     timer.current = setTimeout(updateList, 350);
   };
 
-  // Do not wait any more when the customer clicks something else
+  // Do not wait any more when the user clicks something else
   const handleBlur = () => {
     if (input.current?.value.trim() !== search) updateList();
   };
@@ -109,6 +114,21 @@ export function ListFilters({
             className="pl-11"
           />
         </div>
+        {paymentStatuses && (
+          <NativeSelect
+            aria-label="Filter by payment"
+            value={filters.payment}
+            onChange={(e) => updateList({ payment: e.target.value })}
+            className="w-full sm:w-44"
+          >
+            <NativeSelectOption value="">Any payment</NativeSelectOption>
+            {paymentStatuses.map((value) => (
+              <NativeSelectOption key={value} value={value}>
+                {formatStatus(value)}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+        )}
         <NativeSelect
           aria-label="Sort by date"
           value={filters.sort}

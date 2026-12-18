@@ -34,6 +34,7 @@ const links = {
   ],
   admin: [
     { label: 'Overview', href: '/admin/dashboard', icon: LayoutDashboard },
+    { label: 'Requests', href: '/admin/requests', icon: ListChecks },
     { label: 'Profile', href: '/admin/profile', icon: UserRound },
   ],
 };

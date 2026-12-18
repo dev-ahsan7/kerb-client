@@ -8,7 +8,7 @@ export function PickupInfo({ request }: { request: CollectionRequest }) {
     { label: 'Address', value: `${request.address}, ${request.areaName}, ${request.city}` },
     { label: 'Phone number', value: request.customer.phone },
     {
-      label: 'You asked for',
+      label: 'Preferred time',
       value: `${formatDay(request.preferredDate)}, ${formatSlot(request.timeSlot)}`,
     },
     {
@@ -21,7 +21,7 @@ export function PickupInfo({ request }: { request: CollectionRequest }) {
       label: 'Collected on',
       value: request.collectionDate && formatDay(request.collectionDate),
     },
-    { label: 'Your instructions', value: request.instructions },
+    { label: 'Instructions from the customer', value: request.instructions },
     { label: 'Notes from the operator', value: request.collectionNotes },
   ].filter((row) => row.value);
 
@@ -40,7 +40,7 @@ export function PickupInfo({ request }: { request: CollectionRequest }) {
         <figure className="mt-6">
           <Image
             src={request.proofImage}
-            alt="Your waste at the collection"
+            alt="The waste at the collection"
             width={640}
             height={400}
             className="aspect-[16/10] w-full max-w-lg rounded-3xl object-cover"

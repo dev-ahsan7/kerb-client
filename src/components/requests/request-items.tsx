@@ -20,7 +20,7 @@ export function RequestItems({ request }: { request: CollectionRequest }) {
               >
                 <Image
                   src={item.image}
-                  alt={`Your photo of ${item.name}`}
+                  alt={`Photo of ${item.name}`}
                   width={72}
                   height={72}
                   className="size-18 rounded-2xl object-cover"
@@ -43,7 +43,7 @@ export function RequestItems({ request }: { request: CollectionRequest }) {
                   <dd className="tabular-nums">{formatPrice(item.pricePerKg)}</dd>
                 </div>
                 <div>
-                  <dt className="text-sm text-muted-foreground">Your estimate</dt>
+                  <dt className="text-sm text-muted-foreground">Estimate</dt>
                   <dd className="tabular-nums">{formatWeight(item.estimatedWeight)}</dd>
                 </div>
                 {item.actualWeight !== undefined && (

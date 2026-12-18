@@ -51,6 +51,7 @@ export type CollectionRequest = {
   _id: string;
   requestNumber: string;
   customer: Person;
+  operatorId?: string;
   items: RequestItem[];
   address: string;
   areaName: string;
@@ -72,6 +73,16 @@ export type CollectionRequest = {
   cancelledBy?: string;
   history: { status: string; at: string }[];
   createdAt: string;
+};
+
+// The details for the admin
+export type AdminRequest = CollectionRequest & { canDelete: boolean };
+
+// An operator the admin can choose, with their pickups on the same day
+export type OperatorChoice = {
+  _id: string;
+  name: string;
+  pickups: number;
 };
 
 export type StatusCount = { status: string; count: number };

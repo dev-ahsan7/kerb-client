@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { BackLink } from '@/components/dashboard/back-link';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { PickupInfo } from '@/components/requests/pickup-info';
 import { RecyclingSummary } from '@/components/requests/recycling-summary';
@@ -16,16 +15,7 @@ export default async function MyRequestPage({ params }: PageProps<'/dashboard/re
 
   return (
     <>
-      <Link
-        href="/dashboard/requests"
-        className="group inline-flex items-center gap-2 rounded-sm text-[0.95rem] text-muted-foreground transition-colors duration-300 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-      >
-        <ArrowLeft
-          className="size-4 transition-transform duration-300 group-hover:-translate-x-1"
-          aria-hidden
-        />
-        My requests
-      </Link>
+      <BackLink href="/dashboard/requests">My requests</BackLink>
       <div className="mt-4 mb-6 flex flex-wrap items-center gap-x-4 gap-y-3">
         <h1 className="text-2xl sm:text-3xl">{request.requestNumber}</h1>
         <StatusBadge status={request.status} />
