@@ -115,6 +115,26 @@
   }
 }
 
+/* The bell swings when there is something new */
+.bell-ring {
+  transform-origin: top;
+  animation: bell-ring 0.9s ease-in-out;
+}
+@keyframes bell-ring {
+  20% {
+    rotate: 16deg;
+  }
+  40% {
+    rotate: -13deg;
+  }
+  60% {
+    rotate: 8deg;
+  }
+  80% {
+    rotate: -4deg;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

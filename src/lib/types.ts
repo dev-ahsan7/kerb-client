@@ -251,6 +251,19 @@ export type PaymentPage = {
   totalPages: number;
 };
 
+export type Notification = {
+  _id: string;
+  requestNumber: string;
+  status: string;
+  title: string;
+  message: string;
+  link: string;
+  isRead: boolean;
+  createdAt: string;
+};
+
+export type NotificationList = { notifications: Notification[]; unread: number; total: number };
+
 // What the customer fills in on the pickup form
 export type PickupItem = {
   categoryId: string;

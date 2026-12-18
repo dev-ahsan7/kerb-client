@@ -66,6 +66,16 @@ export const formatDayName = (date: string) => {
   return formatShortDate(date);
 };
 
+// Just now, 5 min ago, 3 hours ago, then the date
+export const formatTimeAgo = (date: string) => {
+  const minutes = Math.floor((Date.now() - new Date(date).getTime()) / 60000);
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours === 1 ? '1 hour ago' : `${hours} hours ago`;
+  return formatShortDate(date);
+};
+
 // AWAITING_PAYMENT becomes Awaiting payment
 export const formatStatus = (status: string) =>
   status.charAt(0) + status.slice(1).replace('_', ' ').toLowerCase();

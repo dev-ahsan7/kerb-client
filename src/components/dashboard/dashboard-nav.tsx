@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Logo } from '@/components/layout/logo';
 import { UserMenu } from '@/components/layout/user-menu';
+import { NotificationBell } from '@/components/notifications/notification-bell';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -123,7 +124,8 @@ export function DashboardNav({ role }: { role: keyof typeof links }) {
             <Logo />
           </div>
           {session ? (
-            <div className="ml-auto">
+            <div className="ml-auto flex items-center gap-2">
+              <NotificationBell />
               <UserMenu user={session.user} />
             </div>
           ) : (

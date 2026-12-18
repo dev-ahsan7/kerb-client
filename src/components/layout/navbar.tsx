@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Menu } from 'lucide-react';
 import { Logo } from '@/components/layout/logo';
 import { UserMenu } from '@/components/layout/user-menu';
+import { NotificationBell } from '@/components/notifications/notification-bell';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -79,7 +80,12 @@ export function Navbar() {
 
         <div className="flex items-center justify-end gap-2">
           {isPending && <div className="h-10 w-24 animate-pulse rounded-full bg-muted" />}
-          {user && <UserMenu user={user} />}
+          {user && (
+            <>
+              <NotificationBell />
+              <UserMenu user={user} />
+            </>
+          )}
           {!isPending && !user && (
             <div className="hidden items-center gap-2 sm:flex">
               <Button variant="ghost" render={<Link href="/login" />} nativeButton={false}>
