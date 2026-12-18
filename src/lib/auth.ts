@@ -7,8 +7,6 @@ import { MongoClient, ObjectId } from 'mongodb';
 import { beforeCollection } from '@/lib/requests';
 import { isName, isPhone } from '@/lib/validate';
 
-// The client connects on the first request, not while the file loads. Vercel can
-// pause a function that is still starting, and then the connection never opens
 const client = new MongoClient(process.env.MONGODB_URI as string, {
   serverSelectionTimeoutMS: 10000,
 });
@@ -16,6 +14,10 @@ const db = client.db('kerb');
 
 // On Vercel this closes idle connections before the function sleeps
 attachDatabasePool(client);
+
+// Vercel can pause a function while it is still connecting. MongoDB does not try
+// again after that, so we do. When it is already connected, this does nothing
+const connect = () => client.connect().catch(() => client.connect());
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
@@ -38,8 +40,10 @@ export const auth = betterAuth({
     },
   },
   hooks: {
-    // The forms check these too, but the server must not trust the forms
     before: createAuthMiddleware(async (ctx) => {
+      await connect();
+
+      // The forms check these too, but the server must not trust the forms
       const isSignUp = ctx.path === '/sign-up/email';
       if (!isSignUp && ctx.path !== '/update-user') return;
 
