@@ -31,6 +31,25 @@ export type CategoryPage = {
   totalPages: number;
 };
 
+// An operator in the admin list, with the number of requests
+export type Operator = User & { assigned: number; open: number; completed: number };
+
+export type OperatorPage = {
+  operators: Operator[];
+  byStatus: StatusCount[];
+  total: number;
+  page: number;
+  totalPages: number;
+};
+
+// One operator with the kilos they collected
+export type OperatorDetails = Operator & {
+  collected: number;
+  recycled: number;
+  notRecycled: number;
+  monthly: { month: string; value: number }[];
+};
+
 export type Area = {
   _id: string;
   name: string;

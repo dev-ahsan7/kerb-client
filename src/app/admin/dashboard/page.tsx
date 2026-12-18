@@ -57,7 +57,12 @@ export default async function AdminDashboardPage() {
           <StatCard label="Total requests" value={stats.requests} icon={ListChecks} />
           <StatCard label="Completed requests" value={stats.completed} icon={CheckCheck} />
           <StatCard label="Total customers" value={stats.customers} icon={Users} />
-          <StatCard label="Total operators" value={stats.operators} icon={Truck} />
+          <StatCard
+            label="Total operators"
+            value={stats.operators}
+            icon={Truck}
+            href="/admin/operators"
+          />
         </FadeIn>
 
         <FadeIn className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_20rem]">

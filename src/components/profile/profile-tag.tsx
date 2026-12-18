@@ -8,7 +8,7 @@ type ProfileTagProps = {
   image?: string | null;
   // For example "Customer since December 2026"
   since: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 };
 
 // A name badge on a strap. It shows the new name and phone while the user types.
@@ -30,7 +30,7 @@ export function ProfileTag({ name, phone, image, since, children }: ProfileTagPr
                 <AvatarImage
                   referrerPolicy="no-referrer"
                   src={image ?? undefined}
-                  alt="Your profile photo"
+                  alt="Profile photo"
                   className="rounded-3xl"
                 />
                 <AvatarFallback className="rounded-3xl bg-primary text-8xl leading-none tracking-[-0.04em] text-signal uppercase">
@@ -40,7 +40,7 @@ export function ProfileTag({ name, phone, image, since, children }: ProfileTagPr
               {children}
             </div>
             <p className="mt-4 line-clamp-2 py-1 text-3xl leading-[1.1] tracking-[-0.03em] wrap-anywhere">
-              {name || 'Your name'}
+              {name || 'Full name'}
             </p>
             <p className="mt-1 truncate text-white/80">{phone || 'No phone number yet'}</p>
             <p className="mt-5 border-t border-white/20 pt-4 text-sm text-white/70">{since}</p>

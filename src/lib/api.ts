@@ -11,6 +11,8 @@ import type {
   CollectionRequest,
   CustomerStats,
   OperatorChoice,
+  OperatorDetails,
+  OperatorPage,
   Payment,
   PaymentPage,
   RequestPage,
@@ -79,6 +81,12 @@ export const getAdminCategories = (query: string): Promise<CategoryPage> =>
 
 export const getAdminCategory = (id: string): Promise<AdminCategory> =>
   fetchWithToken(`/admin/categories/${id}`);
+
+export const getOperators = (query: string): Promise<OperatorPage> =>
+  fetchWithToken(`/admin/operators?${query}`);
+
+export const getOperator = (id: string): Promise<OperatorDetails> =>
+  fetchWithToken(`/admin/operators/${id}`);
 
 // The server asks Stripe what happened, so the address in the browser proves nothing
 export const getPaymentResult = (body: {

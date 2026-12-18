@@ -7,8 +7,14 @@ import type { CollectionRequest } from '@/lib/types';
 const headStyle = 'px-2 pt-2 pb-4 font-normal xl:px-4';
 const cellStyle = 'min-w-0 md:px-2 md:py-4 xl:px-4';
 
+type RequestTableProps = {
+  requests: CollectionRequest[];
+  // Not needed on the page of one operator
+  hideOperator?: boolean;
+};
+
 // A table, only on phones every row becomes a card
-export function RequestTable({ requests }: { requests: CollectionRequest[] }) {
+export function RequestTable({ requests, hideOperator = false }: RequestTableProps) {
   return (
     <div className="rounded-[2rem] bg-card p-2 md:p-4">
       <table className="w-full text-[0.95rem] max-md:block">
@@ -17,7 +23,7 @@ export function RequestTable({ requests }: { requests: CollectionRequest[] }) {
             <th className={headStyle}>Request</th>
             <th className={headStyle}>Customer</th>
             <th className={headStyle}>Pickup</th>
-            <th className={`${headStyle} max-xl:hidden`}>Operator</th>
+            {!hideOperator && <th className={`${headStyle} max-xl:hidden`}>Operator</th>}
             <th className={headStyle}>Fee</th>
             <th className={headStyle}>Status</th>
           </tr>
@@ -50,11 +56,13 @@ export function RequestTable({ requests }: { requests: CollectionRequest[] }) {
                 <span className="text-muted-foreground md:hidden">Pickup </span>
                 {formatShortDate(getPickupDate(request))}
               </td>
-              <td className={`${cellStyle} max-w-40 truncate max-xl:hidden`}>
-                {request.operator?.name ?? (
-                  <span className="text-muted-foreground">Not assigned</span>
-                )}
-              </td>
+              {!hideOperator && (
+                <td className={`${cellStyle} max-w-40 truncate max-xl:hidden`}>
+                  {request.operator?.name ?? (
+                    <span className="text-muted-foreground">Not assigned</span>
+                  )}
+                </td>
+              )}
               <td className={`${cellStyle} max-md:order-3 max-md:flex max-md:justify-end max-md:gap-2 max-md:text-sm`}>
                 <span className="tabular-nums">
                   {formatPrice(request.finalFee ?? request.estimatedFee)}

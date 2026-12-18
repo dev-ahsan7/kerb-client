@@ -9,6 +9,7 @@ import {
   Menu,
   PackagePlus,
   Recycle,
+  Truck,
   UserRound,
   Wallet,
 } from 'lucide-react';
@@ -37,6 +38,7 @@ const links = {
     { label: 'Overview', href: '/admin/dashboard', icon: LayoutDashboard },
     { label: 'Requests', href: '/admin/requests', icon: ListChecks },
     { label: 'Categories', href: '/admin/categories', icon: Recycle },
+    { label: 'Operators', href: '/admin/operators', icon: Truck },
     { label: 'Profile', href: '/admin/profile', icon: UserRound },
   ],
 };
