@@ -14,6 +14,8 @@ type ListFiltersProps = {
   searchLabel: string;
   // What the list is sorted by, for example "pickup"
   sortBy: string;
+  // Another order the list starts with, for example "To do first"
+  firstSort?: string;
   // Adds a second filter for the payment
   paymentStatuses?: string[];
   children: React.ReactNode;
@@ -25,6 +27,7 @@ export function ListFilters({
   byStatus,
   searchLabel,
   sortBy,
+  firstSort,
   paymentStatuses,
   children,
 }: ListFiltersProps) {
@@ -135,7 +138,10 @@ export function ListFilters({
           onChange={(e) => updateList({ sort: e.target.value })}
           className="w-full sm:w-52"
         >
-          <NativeSelectOption value="">Newest {sortBy} first</NativeSelectOption>
+          {firstSort && <NativeSelectOption value="">{firstSort}</NativeSelectOption>}
+          <NativeSelectOption value={firstSort ? 'newest' : ''}>
+            Newest {sortBy} first
+          </NativeSelectOption>
           <NativeSelectOption value="oldest">Oldest {sortBy} first</NativeSelectOption>
         </NativeSelect>
       </div>

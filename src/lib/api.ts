@@ -72,6 +72,9 @@ export const getMyPayments = (query: string): Promise<PaymentPage> =>
 
 export const getOperatorStats = (): Promise<OperatorStats> => fetchWithToken('/operator/stats');
 
+export const getOperatorRequests = (query: string): Promise<RequestPage> =>
+  fetchWithToken(`/operator/requests?${query}`);
+
 export const getAdminStats = (): Promise<AdminStats> => fetchWithToken('/admin/stats');
 
 export const getAdminRequests = (query: string): Promise<RequestPage> =>

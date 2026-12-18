@@ -30,8 +30,14 @@ export default async function OperatorDashboardPage() {
               value={stats.new}
               icon={ClipboardPlus}
               className="bg-signal text-forest"
+              href="/operator/requests?status=APPROVED"
             />
-            <StatCard label="Scheduled pickups" value={stats.scheduled} icon={CalendarCheck} />
+            <StatCard
+              label="Scheduled pickups"
+              value={stats.scheduled}
+              icon={CalendarCheck}
+              href="/operator/requests?status=SCHEDULED"
+            />
           </div>
         </FadeIn>
 
@@ -41,9 +47,15 @@ export default async function OperatorDashboardPage() {
             value={stats.assigned}
             icon={ListChecks}
             className="bg-card max-md:col-span-2"
+            href="/operator/requests"
           />
           <StatCard label="Collected requests" value={stats.collected} icon={Truck} />
-          <StatCard label="Completed requests" value={stats.completed} icon={CheckCheck} />
+          <StatCard
+            label="Completed requests"
+            value={stats.completed}
+            icon={CheckCheck}
+            href="/operator/requests?status=COMPLETED"
+          />
         </FadeIn>
 
         <FadeIn className="grid grid-cols-1 gap-4 xl:grid-cols-2">

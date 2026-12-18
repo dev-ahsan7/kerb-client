@@ -59,6 +59,13 @@ export const isSameDay = (date: string, daysAhead: number) => {
   return date === day.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
 };
 
+// Today, Tomorrow or 24 Dec
+export const formatDayName = (date: string) => {
+  if (isSameDay(date, 0)) return 'Today';
+  if (isSameDay(date, 1)) return 'Tomorrow';
+  return formatShortDate(date);
+};
+
 // AWAITING_PAYMENT becomes Awaiting payment
 export const formatStatus = (status: string) =>
   status.charAt(0) + status.slice(1).replace('_', ' ').toLowerCase();

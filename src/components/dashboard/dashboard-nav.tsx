@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/sheet';
 import { authClient } from '@/lib/auth-client';
 
-// More operator links come with their pages
+// The operator's recycling link comes with its page
 const links = {
   customer: [
     { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
@@ -38,6 +38,7 @@ const links = {
   ],
   operator: [
     { label: 'Overview', href: '/operator/dashboard', icon: LayoutDashboard },
+    { label: 'Requests', href: '/operator/requests', icon: ListChecks },
     { label: 'Profile', href: '/operator/profile', icon: UserRound },
   ],
   admin: [

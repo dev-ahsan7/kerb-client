@@ -1,16 +1,11 @@
+import Link from 'next/link';
 import { MapPin, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { formatDay, formatShortDate, formatSlot, formatWeight, isSameDay } from '@/lib/format';
+import { formatDay, formatDayName, formatSlot, formatWeight, isSameDay } from '@/lib/format';
 import { getPickupDate, getWeight } from '@/lib/requests';
 import type { CollectionRequest } from '@/lib/types';
 
 const lineStyle = 'absolute left-[0.3125rem] w-0.5 bg-white/25';
-
-const getDayName = (date: string) => {
-  if (isSameDay(date, 0)) return 'Today';
-  if (isSameDay(date, 1)) return 'Tomorrow';
-  return formatDay(date);
-};
 
 const getAddress = (pickup: CollectionRequest) =>
   `${pickup.address}, ${pickup.areaName}, ${pickup.city}`;
@@ -33,9 +28,19 @@ export function NextPickups({ pickups }: { pickups: CollectionRequest[] }) {
     );
   }
 
+  const isSoon = isSameDay(getPickupDate(next), 0) || isSameDay(getPickupDate(next), 1);
+
   return (
     <section className="rounded-[2rem] bg-forest p-5 text-white sm:p-8">
-      <h2 className="text-lg">{later.length > 0 ? 'Next pickups' : 'Next pickup'}</h2>
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-lg">{later.length > 0 ? 'Next pickups' : 'Next pickup'}</h2>
+        <Link
+          href="/operator/requests"
+          className="rounded-sm text-[0.95rem] font-medium text-signal underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-signal/60"
+        >
+          See all
+        </Link>
+      </div>
 
       {/* The line on the left connects the stops */}
       <ol className="mt-7">
@@ -46,7 +51,7 @@ export function NextPickups({ pickups }: { pickups: CollectionRequest[] }) {
           />
           {later.length > 0 && <span className={`${lineStyle} top-4 -bottom-2 sm:top-6`} aria-hidden />}
           <p className="text-4xl leading-[1.05] tracking-[-0.04em] sm:text-5xl">
-            {getDayName(getPickupDate(next))}
+            {isSoon ? formatDayName(getPickupDate(next)) : formatDay(getPickupDate(next))}
           </p>
           <p className="mt-4 text-lg">
             {formatSlot(next.scheduledSlot ?? next.timeSlot)}
@@ -104,11 +109,7 @@ export function NextPickups({ pickups }: { pickups: CollectionRequest[] }) {
               <span className={`${lineStyle} top-3 -bottom-2`} aria-hidden />
             )}
             <div className="grid gap-x-6 gap-y-1 text-[0.95rem] sm:grid-cols-[6.5rem_1fr_auto]">
-              <p className="font-medium">
-                {isSameDay(getPickupDate(pickup), 0) || isSameDay(getPickupDate(pickup), 1)
-                  ? getDayName(getPickupDate(pickup))
-                  : formatShortDate(getPickupDate(pickup))}
-              </p>
+              <p className="font-medium">{formatDayName(getPickupDate(pickup))}</p>
               <p className="min-w-0 break-words">
                 {pickup.customer.name}
                 <span className="text-white/75">, {pickup.areaName}</span>
