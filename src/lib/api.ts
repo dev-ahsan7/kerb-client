@@ -16,6 +16,7 @@ import type {
   OperatorChoice,
   OperatorDetails,
   OperatorPage,
+  OperatorStats,
   Payment,
   PaymentPage,
   RecyclingCenter,
@@ -68,6 +69,8 @@ export const getMyRequest = (id: string): Promise<CollectionRequest> =>
 
 export const getMyPayments = (query: string): Promise<PaymentPage> =>
   fetchWithToken(`/payments?${query}`);
+
+export const getOperatorStats = (): Promise<OperatorStats> => fetchWithToken('/operator/stats');
 
 export const getAdminStats = (): Promise<AdminStats> => fetchWithToken('/admin/stats');
 

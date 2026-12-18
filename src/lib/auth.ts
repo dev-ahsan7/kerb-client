@@ -3,6 +3,7 @@ import { betterAuth } from 'better-auth';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { jwt } from 'better-auth/plugins';
 import { MongoClient, ObjectId } from 'mongodb';
+import { beforeCollection } from '@/lib/requests';
 import { isName, isPhone } from '@/lib/validate';
 
 const client = new MongoClient(process.env.MONGODB_URI as string);
@@ -62,6 +63,19 @@ export const auth = betterAuth({
               message: 'Your account has been deactivated. Please contact the admin.',
             });
           }
+        },
+      },
+    },
+    user: {
+      update: {
+        // Requests have a copy of the operator's name and phone, for the customer.
+        // The old pickups keep what they had
+        after: async (user) => {
+          if (user.role !== 'operator') return;
+          await db.collection('requests').updateMany(
+            { operatorId: new ObjectId(user.id), status: { $in: beforeCollection } },
+            { $set: { 'operator.name': user.name, 'operator.phone': user.phone } },
+          );
         },
       },
     },

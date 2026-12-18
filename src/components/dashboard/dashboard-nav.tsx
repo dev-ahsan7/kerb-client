@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/sheet';
 import { authClient } from '@/lib/auth-client';
 
-// More admin links and the operator links come with their pages
+// More operator links come with their pages
 const links = {
   customer: [
     { label: 'Overview', href: '/dashboard', icon: LayoutDashboard },
@@ -35,6 +35,10 @@ const links = {
     { label: 'My Requests', href: '/dashboard/requests', icon: ListChecks },
     { label: 'Payments', href: '/dashboard/payments', icon: Wallet },
     { label: 'Profile', href: '/dashboard/profile', icon: UserRound },
+  ],
+  operator: [
+    { label: 'Overview', href: '/operator/dashboard', icon: LayoutDashboard },
+    { label: 'Profile', href: '/operator/profile', icon: UserRound },
   ],
   admin: [
     { label: 'Overview', href: '/admin/dashboard', icon: LayoutDashboard },

@@ -50,6 +50,20 @@ export type OperatorDetails = Operator & {
   monthly: { month: string; value: number }[];
 };
 
+// The operator's own dashboard
+export type OperatorStats = {
+  assigned: number;
+  new: number;
+  scheduled: number;
+  collected: number;
+  completed: number;
+  wasteCollected: number;
+  wasteRecycled: number;
+  monthly: { month: string; pickups: number; weight: number }[];
+  byCategory: CategoryStats[];
+  upcoming: CollectionRequest[];
+};
+
 export type Area = {
   _id: string;
   name: string;

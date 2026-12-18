@@ -31,7 +31,7 @@ export function CategoryWeights({ categories, total }: CategoryWeightsProps) {
                     style={{ width: `${(category.weight / total) * 100}%` }}
                   />
                 </div>
-                <span className="w-9 text-right text-sm text-muted-foreground tabular-nums">
+                <span className="w-10 text-right text-sm text-muted-foreground tabular-nums">
                   {Math.round((category.weight / total) * 100)}%
                 </span>
               </div>

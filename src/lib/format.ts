@@ -53,6 +53,12 @@ export const formatDay = (date: string) =>
     timeZone: 'Asia/Dhaka',
   });
 
+// isSameDay(date, 0) is today, isSameDay(date, 1) is tomorrow. The date looks like 2026-12-20
+export const isSameDay = (date: string, daysAhead: number) => {
+  const day = new Date(Date.now() + daysAhead * 24 * 60 * 60 * 1000);
+  return date === day.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
+};
+
 // AWAITING_PAYMENT becomes Awaiting payment
 export const formatStatus = (status: string) =>
   status.charAt(0) + status.slice(1).replace('_', ' ').toLowerCase();

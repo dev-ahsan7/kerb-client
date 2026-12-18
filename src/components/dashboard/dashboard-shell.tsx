@@ -1,7 +1,8 @@
 import { Suspense } from 'react';
 import { DashboardNav } from '@/components/dashboard/dashboard-nav';
+import type { Role } from '@/lib/roles';
 
-type DashboardShellProps = { role: 'customer' | 'admin'; children: React.ReactNode };
+type DashboardShellProps = { role: Role; children: React.ReactNode };
 
 // Keeps the space of the sidebar and the header
 function NavPlaceholder() {
