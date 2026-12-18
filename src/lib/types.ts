@@ -154,6 +154,7 @@ export type CollectionRequest = {
   cancelledBy?: string;
   history: { status: string; at: string }[];
   createdAt: string;
+  updatedAt: string;
 };
 
 // The details for the admin

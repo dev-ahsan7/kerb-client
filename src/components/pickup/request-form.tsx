@@ -15,7 +15,7 @@ import { WeightStep } from '@/components/pickup/weight-step';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { formatWeight } from '@/lib/format';
-import { getFee, isWeight, maxWeight } from '@/lib/pickup';
+import { getFee, getTotal, isWeight, maxWeight } from '@/lib/pickup';
 import { sendWithToken } from '@/lib/send-with-token';
 import type { Area, Category, CollectionRequest, PickupDetails, PickupItem } from '@/lib/types';
 import { isPhone } from '@/lib/validate';
@@ -78,10 +78,11 @@ function Form(props: RequestFormProps & { onRestart: () => void }) {
   const [sent, setSent] = useState<CollectionRequest>();
 
   const area = areas.find((option) => option._id === details.areaId);
-  const total = items.reduce((sum, item) => {
+  const sum = items.reduce((fees, item) => {
     const category = categories.find((option) => option._id === item.categoryId)!;
-    return sum + getFee(item, category);
+    return fees + getFee(item, category);
   }, 0);
+  const total = getTotal(sum);
 
   // After a step change go back to the top and read the new heading
   const place = sent ? 'sent' : step;

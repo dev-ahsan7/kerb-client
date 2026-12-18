@@ -1,14 +1,12 @@
 import Link from 'next/link';
-import { MapPin, Phone } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ContactButtons } from '@/components/operator/contact-buttons';
 import { formatDay, formatDayName, formatSlot, formatWeight, isSameDay } from '@/lib/format';
 import { getPickupDate, getWeight } from '@/lib/requests';
 import type { CollectionRequest } from '@/lib/types';
 
+const linkStyle =
+  'rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-signal/60';
 const lineStyle = 'absolute left-[0.3125rem] w-0.5 bg-white/25';
-
-const getAddress = (pickup: CollectionRequest) =>
-  `${pickup.address}, ${pickup.areaName}, ${pickup.city}`;
 
 // The stops on the operator's route, the first one with everything they need on the way
 export function NextPickups({ pickups }: { pickups: CollectionRequest[] }) {
@@ -59,44 +57,18 @@ export function NextPickups({ pickups }: { pickups: CollectionRequest[] }) {
               {next.status === 'SCHEDULED' ? ', confirmed' : ', not confirmed yet'}
             </span>
           </p>
-          <p className="mt-5 text-lg font-medium break-words">{next.customer.name}</p>
-          <p className="mt-1 break-words text-white/75">{getAddress(next)}</p>
+          <p className="mt-5 text-lg font-medium break-words">
+            <Link href={`/operator/requests/${next._id}`} className={linkStyle}>
+              {next.customer.name}
+            </Link>
+          </p>
+          <p className="mt-1 break-words text-white/75">
+            {next.address}, {next.areaName}, {next.city}
+          </p>
           <p className="mt-1 text-white/75">
             {next.items.map((item) => item.name).join(', ')}, about {formatWeight(getWeight(next))}
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {next.customer.phone && (
-              <Button
-                size="lg"
-                variant="signal"
-                render={
-                  <a
-                    href={`tel:${next.customer.phone.replaceAll(' ', '')}`}
-                    aria-label={`Call ${next.customer.name}`}
-                  />
-                }
-                nativeButton={false}
-              >
-                <Phone aria-hidden />
-                Call
-              </Button>
-            )}
-            <Button
-              size="lg"
-              className="bg-white/10 text-white hover:bg-white/20"
-              render={
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(getAddress(next))}`}
-                  target="_blank"
-                  rel="noreferrer"
-                />
-              }
-              nativeButton={false}
-            >
-              <MapPin aria-hidden />
-              Open map
-            </Button>
-          </div>
+          <ContactButtons request={next} dark />
         </li>
 
         {later.map((pickup, index) => (
@@ -111,7 +83,9 @@ export function NextPickups({ pickups }: { pickups: CollectionRequest[] }) {
             <div className="grid gap-x-6 gap-y-1 text-[0.95rem] sm:grid-cols-[6.5rem_1fr_auto]">
               <p className="font-medium">{formatDayName(getPickupDate(pickup))}</p>
               <p className="min-w-0 break-words">
-                {pickup.customer.name}
+                <Link href={`/operator/requests/${pickup._id}`} className={linkStyle}>
+                  {pickup.customer.name}
+                </Link>
                 <span className="text-white/75">, {pickup.areaName}</span>
               </p>
               <p className="text-white/75">{formatSlot(pickup.scheduledSlot ?? pickup.timeSlot)}</p>

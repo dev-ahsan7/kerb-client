@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import { formatPrice } from '@/lib/format';
+import { getTotal, minFee } from '@/lib/pickup';
 import type { Category } from '@/lib/types';
 
 // Pick a waste type, set the weight, see the price.
@@ -11,7 +12,7 @@ import type { Category } from '@/lib/types';
 export function PriceEstimator({ categories }: { categories: Category[] }) {
   const [selected, setSelected] = useState(categories[0]);
   const [weight, setWeight] = useState(12);
-  const total = selected.pricePerKg * weight;
+  const total = getTotal(selected.pricePerKg * weight);
 
   // The number counts up or down to the new price
   const reduceMotion = useReducedMotion();
@@ -69,7 +70,10 @@ export function PriceEstimator({ categories }: { categories: Category[] }) {
         <motion.p className="text-7xl leading-none tracking-[-0.06em] tabular-nums">
           {priceText}
         </motion.p>
-        <p className="text-xl tabular-nums">{weight} kg</p>
+        <p className="text-right text-xl tabular-nums">
+          {total === minFee && <span className="block text-sm">Minimum fee</span>}
+          {weight} kg
+        </p>
       </div>
 
       <input

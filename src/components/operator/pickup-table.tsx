@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { formatDayName, formatShortDate, formatSlot, formatWeight } from '@/lib/format';
 import { getPickupDate, getWeight } from '@/lib/requests';
@@ -33,10 +34,16 @@ export function PickupTable({ requests }: { requests: CollectionRequest[] }) {
           {requests.map((request) => (
             <tr
               key={request._id}
-              className="border-t max-md:grid max-md:gap-y-3 max-md:p-4 max-md:first:border-t-0"
+              className="relative border-t transition-colors duration-300 hover:bg-muted max-md:grid max-md:gap-y-3 max-md:p-4 max-md:first:border-t-0"
             >
               <td className={`${cellStyle} max-md:order-4`}>
-                <span className="font-medium whitespace-nowrap">{request.requestNumber}</span>
+                {/* The link covers the whole row */}
+                <Link
+                  href={`/operator/requests/${request._id}`}
+                  className="font-medium whitespace-nowrap outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
+                >
+                  {request.requestNumber}
+                </Link>
                 <span className={noteStyle}>
                   {request.items.map((item) => item.name).join(', ')},{' '}
                   <span className="whitespace-nowrap">

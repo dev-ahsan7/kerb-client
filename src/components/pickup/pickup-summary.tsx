@@ -1,6 +1,6 @@
 import { getBagColor, KerbBags } from '@/components/pickup/kerb-bags';
 import { formatPrice, formatShortDate, formatWeight } from '@/lib/format';
-import { isWeight } from '@/lib/pickup';
+import { isWeight, minFee } from '@/lib/pickup';
 import type { Area, Category, PickupDetails, PickupItem } from '@/lib/types';
 
 type PickupSummaryProps = {
@@ -64,7 +64,7 @@ export function PickupSummary(props: PickupSummaryProps) {
         </p>
         <p className="mt-4 text-sm leading-6 text-white/75">
           You pay after the collection. The final fee uses the real weight and the prices you see
-          now.
+          now. Every pickup costs at least {formatPrice(minFee)}.
         </p>
       </div>
     </aside>

@@ -3,6 +3,8 @@ import { Operator } from '@/components/home/street-art';
 import { FadeIn } from '@/components/shared/fade-in';
 import { SectionHeading } from '@/components/shared/section-heading';
 import { Button } from '@/components/ui/button';
+import { formatPrice } from '@/lib/format';
+import { minFee } from '@/lib/pickup';
 
 const questions = [
   {
@@ -26,7 +28,7 @@ const questions = [
   {
     question: 'When do I pay?',
     short: 'After the collection.',
-    answer: 'We send you the final fee once your waste is weighed, and you pay online by card.',
+    answer: `We send you the final fee once your waste is weighed, and you pay online by card. Every pickup costs at least ${formatPrice(minFee)}.`,
   },
   {
     question: 'Can I cancel a pickup?',

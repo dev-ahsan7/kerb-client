@@ -75,6 +75,9 @@ export const getOperatorStats = (): Promise<OperatorStats> => fetchWithToken('/o
 export const getOperatorRequests = (query: string): Promise<RequestPage> =>
   fetchWithToken(`/operator/requests?${query}`);
 
+export const getOperatorRequest = (id: string): Promise<CollectionRequest> =>
+  fetchWithToken(`/operator/requests/${id}`);
+
 export const getAdminStats = (): Promise<AdminStats> => fetchWithToken('/admin/stats');
 
 export const getAdminRequests = (query: string): Promise<RequestPage> =>

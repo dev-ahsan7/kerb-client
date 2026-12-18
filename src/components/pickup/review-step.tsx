@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { formatDay, formatPrice, formatWeight } from '@/lib/format';
-import { getFee } from '@/lib/pickup';
+import { getFee, minFee } from '@/lib/pickup';
 import type { Area, Category, PickupDetails, PickupItem } from '@/lib/types';
 
 type ReviewStepProps = {
@@ -67,7 +67,7 @@ export function ReviewStep({ categories, area, items, details, total, onEdit }: 
           })}
         </ul>
         <p className="flex items-baseline justify-between border-t pt-4 font-medium">
-          Estimated fee
+          {total === minFee ? 'Minimum fee' : 'Estimated fee'}
           <span className="text-2xl tracking-[-0.03em] tabular-nums">{formatPrice(total)}</span>
         </p>
       </section>

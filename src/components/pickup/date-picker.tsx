@@ -1,4 +1,5 @@
 import { formatDay } from '@/lib/format';
+import { getToday } from '@/lib/pickup';
 
 // Dates are text like 2026-12-20, the same as in the database
 const addDays = (date: string, days: number) => {
@@ -10,11 +11,17 @@ const addDays = (date: string, days: number) => {
 const formatMonth = (date: string) =>
   new Date(date).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
 
-type DatePickerProps = { value: string; error?: string; onChange: (date: string) => void };
+type DatePickerProps = {
+  value: string;
+  error?: string;
+  onChange: (date: string) => void;
+  // Operators can also choose today
+  withToday?: boolean;
+};
 
 // Five weeks, starting with this one. The next four weeks can be booked.
-export function DatePicker({ value, error, onChange }: DatePickerProps) {
-  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
+export function DatePicker({ value, error, onChange, withToday = false }: DatePickerProps) {
+  const today = getToday();
   const sunday = addDays(today, -new Date(today).getUTCDay());
   const days = Array.from({ length: 35 }, (_, index) => addDays(sunday, index));
   const lastDay = addDays(today, 28);
@@ -29,7 +36,7 @@ export function DatePicker({ value, error, onChange }: DatePickerProps) {
           </span>
         ))}
         {days.map((day, index) => {
-          const isOpen = day > today && day <= lastDay;
+          const isOpen = (withToday ? day >= today : day > today) && day <= lastDay;
           const isFirst = index === 0 || day.endsWith('-01');
           return (
             <label

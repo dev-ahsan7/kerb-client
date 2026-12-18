@@ -1,4 +1,5 @@
 import { DatePicker } from '@/components/pickup/date-picker';
+import { TimeSlots } from '@/components/pickup/time-slots';
 import { Field } from '@/components/shared/field';
 import { Input } from '@/components/ui/input';
 import {
@@ -7,7 +8,6 @@ import {
   NativeSelectOption,
 } from '@/components/ui/native-select';
 import { Textarea } from '@/components/ui/textarea';
-import { timeSlots } from '@/lib/pickup';
 import type { Area, PickupDetails } from '@/lib/types';
 
 type DetailsStepProps = {
@@ -93,37 +93,11 @@ export function DetailsStep({ areas, details, errors, onUpdate }: DetailsStepPro
           error={errors.preferredDate}
           onChange={(preferredDate) => onUpdate({ preferredDate })}
         />
-        <fieldset>
-          <legend className="text-sm leading-none font-medium">Time</legend>
-          <div className="mt-3 space-y-2">
-            {timeSlots.map((slot) => (
-              <label
-                key={slot}
-                className={`flex h-11 cursor-pointer items-center justify-center rounded-xl border text-[0.95rem] transition-colors duration-300 has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 ${
-                  details.timeSlot === slot
-                    ? 'border-primary bg-primary text-primary-foreground'
-                    : 'hover:border-primary/50'
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="timeSlot"
-                  value={slot}
-                  checked={details.timeSlot === slot}
-                  onChange={() => onUpdate({ timeSlot: slot })}
-                  data-invalid={Boolean(errors.timeSlot)}
-                  className="sr-only"
-                />
-                {slot}
-              </label>
-            ))}
-          </div>
-          {errors.timeSlot && (
-            <p role="alert" className="mt-2 text-sm text-destructive">
-              {errors.timeSlot}
-            </p>
-          )}
-        </fieldset>
+        <TimeSlots
+          value={details.timeSlot}
+          error={errors.timeSlot}
+          onChange={(timeSlot) => onUpdate({ timeSlot })}
+        />
       </div>
     </div>
   );

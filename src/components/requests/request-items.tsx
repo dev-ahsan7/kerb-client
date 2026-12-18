@@ -1,9 +1,15 @@
 import Image from 'next/image';
 import { formatPrice, formatStatus, formatWeight } from '@/lib/format';
+import { minFee } from '@/lib/pickup';
 import { isStopped } from '@/lib/requests';
 import type { CollectionRequest } from '@/lib/types';
 
 export function RequestItems({ request }: { request: CollectionRequest }) {
+  const sum = request.items.reduce(
+    (total, item) => total + (item.actualWeight ?? item.estimatedWeight) * item.pricePerKg,
+    0,
+  );
+
   return (
     <section className="rounded-[2rem] bg-card p-5 sm:p-8">
       <h2 className="text-2xl">Waste and fees</h2>
@@ -59,6 +65,12 @@ export function RequestItems({ request }: { request: CollectionRequest }) {
       </ul>
 
       <dl className="space-y-3 border-t pt-5">
+        {sum < minFee && !isStopped(request) && (
+          <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">Minimum fee for every pickup</dt>
+            <dd className="tabular-nums">{formatPrice(minFee)}</dd>
+          </div>
+        )}
         <div className="flex justify-between gap-4">
           <dt className="text-muted-foreground">Estimated fee</dt>
           <dd className="tabular-nums">{formatPrice(request.estimatedFee)}</dd>
