@@ -264,6 +264,8 @@ export type Notification = {
 
 export type NotificationList = { notifications: Notification[]; unread: number; total: number };
 
+export type ChatMessage = { role: 'user' | 'assistant'; text: string };
+
 // What the customer fills in on the pickup form
 export type PickupItem = {
   categoryId: string;
