@@ -16,9 +16,16 @@ async function Register({ searchParams }: { searchParams: SearchParams }) {
 }
 
 export default function RegisterPage({ searchParams }: PageProps<'/register'>) {
-  // The same form shows until the link is read
+  // The same form shows until the link is read. It can not be used yet,
+  // because it does not know the page the user wanted
   return (
-    <Suspense fallback={<RegisterForm />}>
+    <Suspense
+      fallback={
+        <div inert className="contents">
+          <RegisterForm />
+        </div>
+      }
+    >
       <Register searchParams={searchParams} />
     </Suspense>
   );

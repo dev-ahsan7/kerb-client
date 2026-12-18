@@ -24,6 +24,7 @@ export async function POST(request: Request) {
 
   const response = await fetch('https://api.imgbb.com/1/upload', { method: 'POST', body });
   if (!response.ok) {
+    console.error('ImgBB did not take the photo:', response.status, await response.text());
     return Response.json(
       { message: 'We could not upload this photo. Please try another one.' },
       { status: 502 },

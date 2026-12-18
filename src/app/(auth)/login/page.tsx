@@ -25,9 +25,16 @@ async function Login({ searchParams }: { searchParams: SearchParams }) {
 }
 
 export default function LoginPage({ searchParams }: PageProps<'/login'>) {
-  // The same form shows until the link is read
+  // The same form shows until the link is read. It can not be used yet,
+  // because it does not know the page the user wanted
   return (
-    <Suspense fallback={<LoginForm />}>
+    <Suspense
+      fallback={
+        <div inert className="contents">
+          <LoginForm />
+        </div>
+      }
+    >
       <Login searchParams={searchParams} />
     </Suspense>
   );
