@@ -1,16 +1,13 @@
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { ErrorPanel } from '@/components/errors/error-panel';
+import { roleHome } from '@/lib/roles';
 
-export default function DashboardNotFound() {
+export default function CustomerNotFound() {
   return (
-    <div className="rounded-[2rem] border border-dashed px-6 py-20 text-center">
-      <h1 className="text-3xl sm:text-4xl">We could not find this</h1>
-      <p className="mt-4 text-muted-foreground">
-        The link may be wrong, or it belongs to another account.
-      </p>
-      <Button size="lg" className="mt-8" render={<Link href="/dashboard" />} nativeButton={false}>
-        Go to my dashboard
-      </Button>
-    </div>
+    <ErrorPanel
+      code={404}
+      title="We could not find this"
+      text="It was deleted, the link is wrong, or it belongs to another account."
+      link={{ label: 'Go to my dashboard', href: roleHome.customer }}
+    />
   );
 }
