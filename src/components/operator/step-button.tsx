@@ -6,15 +6,23 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { sendWithToken } from '@/lib/send-with-token';
 
-export function ConfirmFee({ id }: { id: string }) {
+type StepButtonProps = {
+  label: string;
+  path: string;
+  successMessage: string;
+  className?: string;
+};
+
+// Moves a request to its next step
+export function StepButton({ label, path, successMessage, className }: StepButtonProps) {
   const router = useRouter();
   const [isSending, setIsSending] = useState(false);
 
-  const handleConfirm = async () => {
+  const handleClick = async () => {
     setIsSending(true);
     try {
-      await sendWithToken('PATCH', `/operator/requests/${id}/confirm-fee`);
-      toast.success('The customer can pay now.');
+      await sendWithToken('PATCH', path);
+      toast.success(successMessage);
     } catch (error) {
       toast.error((error as Error).message);
     }
@@ -23,9 +31,9 @@ export function ConfirmFee({ id }: { id: string }) {
   };
 
   return (
-    <Button size="lg" className="mt-8" onClick={handleConfirm} disabled={isSending}>
+    <Button size="lg" className={className} onClick={handleClick} disabled={isSending}>
       {isSending && <Spinner />}
-      Confirm the fee
+      {label}
     </Button>
   );
 }

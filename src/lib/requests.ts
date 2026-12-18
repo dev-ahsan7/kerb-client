@@ -1,4 +1,4 @@
-import type { CollectionRequest } from './types';
+import type { CollectionRequest, RequestItem } from './types';
 
 // The order a request goes through
 export const requestStatuses = [
@@ -27,3 +27,10 @@ export const getPickupDate = (request: CollectionRequest) =>
 // The real weight when we have it, the estimate before that
 export const getWeight = (request: CollectionRequest) =>
   request.items.reduce((sum, item) => sum + (item.actualWeight ?? item.estimatedWeight), 0);
+
+export const getRecycled = (request: CollectionRequest) =>
+  request.items.reduce((sum, item) => sum + (item.recyclableWeight ?? 0), 0);
+
+// How much of one waste type could be recycled
+export const getRecycledPercent = (item: RequestItem) =>
+  item.actualWeight ? Math.round(((item.recyclableWeight ?? 0) / item.actualWeight) * 100) : 0;

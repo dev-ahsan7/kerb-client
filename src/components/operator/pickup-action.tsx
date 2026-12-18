@@ -1,10 +1,12 @@
+import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { CollectForm } from '@/components/operator/collect-form';
-import { ConfirmFee } from '@/components/operator/confirm-fee';
 import { ContactButtons } from '@/components/operator/contact-buttons';
 import { ScheduleForm } from '@/components/operator/schedule-form';
+import { StepButton } from '@/components/operator/step-button';
+import { Button } from '@/components/ui/button';
 import { formatDay, formatPrice, formatSlot, formatWeight } from '@/lib/format';
-import { getPickupDate, getWeight } from '@/lib/requests';
+import { getPickupDate, getRecycled, getWeight } from '@/lib/requests';
 import type { CollectionRequest } from '@/lib/types';
 
 // What the operator has to know or do now
@@ -12,7 +14,6 @@ const getMessage = (request: CollectionRequest) => {
   const customer = request.customer.name.split(' ')[0];
   const day = formatDay(getPickupDate(request));
   const slot = formatSlot(request.scheduledSlot ?? request.timeSlot);
-  const recycled = request.items.reduce((sum, item) => sum + (item.recyclableWeight ?? 0), 0);
 
   switch (request.status) {
     case 'APPROVED':
@@ -32,11 +33,11 @@ const getMessage = (request: CollectionRequest) => {
     case 'PAID':
       return {
         title: 'Paid, ready to sort',
-        text: `${formatPrice(request.finalFee ?? 0)} is paid by card.`,
+        text: `${customer} paid ${formatPrice(request.finalFee ?? 0)} by card. Now write down how much can be recycled.`,
       };
     case 'COMPLETED':
       return {
-        title: `${formatWeight(recycled)} went to recycling`,
+        title: `${formatWeight(getRecycled(request))} went to recycling`,
         text: 'Everything is collected, paid and sorted.',
       };
     default:
@@ -109,11 +110,27 @@ export function PickupAction({ request }: { request: CollectionRequest }) {
 
       {request.status === 'COLLECTED' && (
         <>
-          <ConfirmFee id={request._id} />
+          <StepButton
+            label="Confirm the fee"
+            path={`/operator/requests/${request._id}/confirm-fee`}
+            successMessage="The customer can pay now."
+            className="mt-8"
+          />
           <FoldOut label="Correct the weights">
             <CollectForm request={request} />
           </FoldOut>
         </>
+      )}
+
+      {request.status === 'PAID' && (
+        <Button
+          size="lg"
+          className="mt-8"
+          render={<Link href={`/operator/recycling?search=${request.requestNumber}`} />}
+          nativeButton={false}
+        >
+          Sort the waste
+        </Button>
       )}
     </section>
   );

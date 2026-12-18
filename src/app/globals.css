@@ -81,11 +81,11 @@
   }
 }
 
-/* Opens the FAQ answers smoothly. Older browsers just open them at once. */
-.faq {
+/* Opens the FAQ answers and other fold-outs smoothly. Older browsers just open them at once. */
+.fold {
   interpolate-size: allow-keywords;
 }
-.faq::details-content {
+.fold::details-content {
   height: 0;
   opacity: 0;
   overflow: clip;
@@ -94,7 +94,7 @@
     opacity 0.5s,
     content-visibility 0.5s allow-discrete;
 }
-.faq[open]::details-content {
+.fold[open]::details-content {
   height: auto;
   opacity: 1;
 }

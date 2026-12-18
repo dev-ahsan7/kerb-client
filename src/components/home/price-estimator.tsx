@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { motion, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { Slider } from '@/components/shared/slider';
 import { formatPrice } from '@/lib/format';
 import { getTotal, minFee } from '@/lib/pickup';
 import type { Category } from '@/lib/types';
@@ -23,9 +24,6 @@ export function PriceEstimator({ categories }: { categories: Category[] }) {
     if (reduceMotion) price.jump(total);
     else price.set(total);
   }, [price, total, reduceMotion]);
-
-  // The dark part of the slider ends in the middle of the handle
-  const fill = `calc(${(weight - 1) / 99} * (100% - 24px) + 12px)`;
 
   return (
     <div className="flex flex-col rounded-[2rem] bg-signal p-6 text-forest sm:p-7 lg:w-100">
@@ -76,18 +74,13 @@ export function PriceEstimator({ categories }: { categories: Category[] }) {
         </p>
       </div>
 
-      <input
-        type="range"
+      <Slider
+        label="Weight"
+        valueText={`${weight} kg, ${formatPrice(total)}`}
+        value={weight}
         min={1}
         max={100}
-        value={weight}
-        onChange={(e) => setWeight(Number(e.target.value))}
-        aria-label="Weight"
-        aria-valuetext={`${weight} kg, ${formatPrice(total)}`}
-        className="mt-5 h-12 w-full shrink-0 cursor-grab appearance-none rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-forest/40 active:cursor-grabbing [&::-moz-range-thumb]:h-12 [&::-moz-range-thumb]:w-6 [&::-moz-range-thumb]:rounded-2xl [&::-moz-range-thumb]:border-x-10 [&::-moz-range-thumb]:border-y-14 [&::-moz-range-thumb]:border-solid [&::-moz-range-thumb]:border-forest [&::-moz-range-thumb]:bg-signal [&::-webkit-slider-thumb]:h-12 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-2xl [&::-webkit-slider-thumb]:border-x-10 [&::-webkit-slider-thumb]:border-y-14 [&::-webkit-slider-thumb]:border-solid [&::-webkit-slider-thumb]:border-forest [&::-webkit-slider-thumb]:bg-signal"
-        style={{
-          background: `linear-gradient(to right, var(--forest) ${fill}, rgba(11, 38, 25, 0.14) ${fill})`,
-        }}
+        onChange={setWeight}
       />
 
       <Link

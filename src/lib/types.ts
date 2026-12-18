@@ -102,6 +102,9 @@ export type RecyclingCenter = CenterStats & {
   createdAt: string;
 };
 
+// A center the operator can choose
+export type CenterChoice = { _id: string; name: string };
+
 export type CenterPage = {
   centers: RecyclingCenter[];
   byStatus: StatusCount[];
@@ -121,6 +124,7 @@ export type RequestItem = {
   actualWeight?: number;
   recyclableWeight?: number;
   nonRecyclableWeight?: number;
+  recyclingCenterId?: string;
   recyclingCenterName?: string;
   processingNotes?: string;
   processingStatus: string;

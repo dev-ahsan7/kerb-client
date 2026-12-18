@@ -86,7 +86,7 @@ export function FaqSection() {
                 key={item.question}
                 name="faq"
                 open={index === 0}
-                className="faq group rounded-3xl bg-secondary/70 transition-colors duration-500 open:bg-card hover:bg-secondary open:hover:bg-card"
+                className="fold group rounded-3xl bg-secondary/70 transition-colors duration-500 open:bg-card hover:bg-secondary open:hover:bg-card"
               >
                 <summary className="flex list-none items-center justify-between gap-5 rounded-3xl px-5 py-5 text-lg leading-snug font-medium tracking-[-0.02em] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:px-7 sm:text-xl [&::-webkit-details-marker]:hidden">
                   {item.question}

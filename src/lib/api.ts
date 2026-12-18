@@ -10,6 +10,7 @@ import type {
   AreaPage,
   Category,
   CategoryPage,
+  CenterChoice,
   CenterPage,
   CollectionRequest,
   CustomerStats,
@@ -77,6 +78,12 @@ export const getOperatorRequests = (query: string): Promise<RequestPage> =>
 
 export const getOperatorRequest = (id: string): Promise<CollectionRequest> =>
   fetchWithToken(`/operator/requests/${id}`);
+
+export const getRecyclingJobs = (query: string): Promise<RequestPage> =>
+  fetchWithToken(`/operator/recycling?${query}`);
+
+export const getActiveCenters = (): Promise<CenterChoice[]> =>
+  fetchWithToken('/operator/recycling-centers');
 
 export const getAdminStats = (): Promise<AdminStats> => fetchWithToken('/admin/stats');
 
